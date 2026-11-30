@@ -108,6 +108,11 @@
   stores, resolved through the bundled nation-name table.
 - Role scores: 29 FM-style roles weighted by key attributes and combined with
   position familiarity; the detail panel shows every role and the best role.
+- Attribute projection at PA: the profile's Attributes tab has a **Current / At
+  PA** toggle. It applies one uniform raw shift to the position's CA-weighted
+  attributes until the exact RCA estimator reaches PA, and shows the projected
+  values, per-attribute deltas, basis position and assumptions. It is an
+  equilibrium estimate, not a growth timeline.
 - Value finder (experimental, v4): role/CA quality against transfer value plus
   three years of wages, with position-group percentiles computed separately for
   men, women and players with no stored gender, plus confidence, market/contract

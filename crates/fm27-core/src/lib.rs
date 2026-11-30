@@ -27,6 +27,7 @@ pub mod nations;
 pub mod parse;
 pub mod persons;
 pub mod player_scan;
+pub mod potential;
 pub mod price_model;
 pub mod reference;
 pub mod roles;

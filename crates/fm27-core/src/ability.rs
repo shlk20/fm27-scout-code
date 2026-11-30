@@ -33,7 +33,7 @@ const FOOT_WEIGHTS: [f64; 10] = [3.0, 4.0, 4.5, 4.0, 5.0, 5.0, 6.0, 5.5, 7.0, 7.
 const SLOT_COUNT: usize = 15;
 
 /// Column layout: GK, DRL, DC, WBRL, DM, MRL, MC, AMRL, AMC, SC.
-const ATTRIBUTE_WEIGHTS: &[(&str, [f64; 10])] = &[
+pub(crate) const ATTRIBUTE_WEIGHTS: &[(&str, [f64; 10])] = &[
     // Technical
     (
         "corners",

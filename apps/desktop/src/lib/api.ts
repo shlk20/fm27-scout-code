@@ -25,6 +25,8 @@ import type {
   PlayerEditRequest,
   PlayerPage,
   PlayerQuery,
+  PotentialProjection,
+  PotentialProjectionRequest,
   ReleaseBatch,
   ReleaseChange,
   RoleScore,
@@ -49,7 +51,7 @@ import type {
   ValueFinderPage,
   ValueFinderRequest,
 } from "./types";
-import { estimateCaExact } from "./ca";
+import { estimateCaExact, projectPotentialExact } from "./ca";
 import { timedInvoke } from "./perf";
 import {
   MOCK_CACHE_STATS,
@@ -319,6 +321,13 @@ export async function estimatePlayerCa(
 ): Promise<CaEstimate | null> {
   if (!isTauri) return estimateCaExact(request);
   return timedInvoke<CaEstimate>("estimate_player_ca", { request });
+}
+
+export async function projectPlayerPotential(
+  request: PotentialProjectionRequest,
+): Promise<PotentialProjection | null> {
+  if (!isTauri) return projectPotentialExact(request);
+  return timedInvoke<PotentialProjection>("project_player_potential", { request });
 }
 
 export async function editPlayer(

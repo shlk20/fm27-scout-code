@@ -1,4 +1,11 @@
-import type { Attributes, CaEstimate, CaEstimateRequest, Positions } from "./types";
+import type {
+  Attributes,
+  CaEstimate,
+  CaEstimateRequest,
+  Positions,
+  PotentialProjection,
+  PotentialProjectionRequest,
+} from "./types";
 
 /**
  * Exact FM recommended-CA (RCA) estimator.
@@ -380,4 +387,96 @@ export function estimateCaExact(request: CaEstimateRequest): CaEstimate | null {
   }
 
   return best;
+}
+
+/**
+ * Project visible attributes to the equilibrium implied by the target PA.
+ *
+ * This mirrors `fm27_core::potential`: FM rebalances CA-weighted attributes
+ * with a nearly uniform raw shift, so the solver applies one common shift to
+ * every attribute that carries weight for the selected position and picks the
+ * shift whose RCA is closest to PA. Feet, familiarity and zero-weight
+ * attributes stay unchanged. The result is an equilibrium estimate, not a
+ * growth timetable.
+ */
+export function projectPotentialExact(
+  request: PotentialProjectionRequest,
+): PotentialProjection | null {
+  const basis = estimateCaExact({
+    attributes: request.attributes,
+    positions: request.positions,
+    position: request.position ?? null,
+    left_foot: request.left_foot,
+    right_foot: request.right_foot,
+  });
+  if (!basis) return null;
+
+  if (request.potential_ability === basis.estimated_ca) {
+    return {
+      position: basis.position,
+      current_ca: request.current_ca,
+      current_rca: basis.estimated_ca,
+      target_ca: request.potential_ability,
+      projected_rca: basis.estimated_ca,
+      shift: 0,
+      reachable: true,
+      attributes: { ...request.attributes },
+    };
+  }
+
+  const slot = positionSlot(basis.position);
+  if (slot === null) return null;
+  const column = SLOT_INFO[slot].column;
+  const weighted = Object.entries(ATTRIBUTE_WEIGHTS)
+    .filter(([, weights]) => weights[column] > 0)
+    .map(([key]) => key);
+
+  let best: { shift: number; attributes: Attributes; rca: number; error: number } | null = null;
+  let minimumRca: number | null = null;
+  let maximumRca: number | null = null;
+
+  for (let shift = -99; shift <= 99; shift += 1) {
+    const attributes: Attributes = { ...request.attributes };
+    for (const key of weighted) {
+      attributes[key] = clamp((request.attributes[key] ?? 1) + shift, 1, 100);
+    }
+    const estimate = estimateCaExact({
+      attributes,
+      positions: request.positions,
+      position: basis.position,
+      left_foot: request.left_foot,
+      right_foot: request.right_foot,
+    });
+    if (!estimate) continue;
+
+    const rca = estimate.estimated_ca;
+    minimumRca = minimumRca === null ? rca : Math.min(minimumRca, rca);
+    maximumRca = maximumRca === null ? rca : Math.max(maximumRca, rca);
+
+    const error = Math.abs(rca - request.potential_ability);
+    const better =
+      best === null ||
+      error < best.error ||
+      (error === best.error &&
+        (Math.abs(shift) < Math.abs(best.shift) ||
+          (Math.abs(shift) === Math.abs(best.shift) && rca < best.rca)));
+    if (better) best = { shift, attributes, rca, error };
+  }
+
+  if (!best) return null;
+  const reachable =
+    request.potential_ability >= basis.estimated_ca
+      ? maximumRca !== null && maximumRca >= request.potential_ability
+      : minimumRca !== null && minimumRca <= request.potential_ability;
+
+  return {
+    position: basis.position,
+    current_ca: request.current_ca,
+    current_rca: basis.estimated_ca,
+    target_ca: request.potential_ability,
+    projected_rca: best.rca,
+    shift: best.shift,
+    reachable,
+    attributes: best.attributes,
+  };
 }

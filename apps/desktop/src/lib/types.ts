@@ -185,6 +185,28 @@ export interface CaEstimate {
   right_foot: number;
 }
 
+export interface PotentialProjectionRequest extends CaEstimateRequest {
+  /** CA stored in the save. */
+  current_ca: number;
+  /** Target potential ability. */
+  potential_ability: number;
+}
+
+export interface PotentialProjection {
+  /** Position whose weight column drove the projection. */
+  position: string;
+  current_ca: number;
+  current_rca: number;
+  target_ca: number;
+  projected_rca: number;
+  /** Common raw shift applied to every weighted attribute. */
+  shift: number;
+  /** False when the target is outside the range reachable at the 1–100 caps. */
+  reachable: boolean;
+  /** Projected raw attributes; zero-weight values are unchanged. */
+  attributes: Attributes;
+}
+
 export interface RoleScore {
   id: string;
   name: string;

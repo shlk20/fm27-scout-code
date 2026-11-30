@@ -465,6 +465,18 @@ const en = {
   "inspector.tab.contract": "Contract",
   "inspector.radar": "Ability radar",
   "inspector.radarAria": "Ability radar chart",
+  "inspector.attributeView": "Attribute view",
+  "inspector.attributeCurrent": "Current",
+  "inspector.attributeAtPa": "At PA",
+  "inspector.potentialToggleAria": "Show attributes at potential ability",
+  "inspector.potentialTarget": "Target PA {pa}",
+  "inspector.potentialBasis": "Basis {position} · shift {shift} raw · RCA {rca}",
+  "inspector.potentialNote":
+    "Equilibrium estimate if CA reaches PA. FM rebalances CA-weighted attributes roughly uniformly; leadership and bravery can move less. This is not a growth timeline.",
+  "inspector.potentialAgeWarning":
+    "At age {age}, physical attributes may decline before PA is reached.",
+  "inspector.potentialUnreachable":
+    "The target is outside the reachable range at the 1–100 cap; showing the closest values.",
   "inspector.personality": "Personality",
   "inspector.hiddenWarning":
     "These values normally only appear in in-game coach reports or the editor. Use them for single-player analysis only, not in online leagues.",
@@ -1712,6 +1724,17 @@ const zhCN: Record<TranslationKey, string> = {
   "inspector.tab.contract": "合同",
   "inspector.radar": "能力雷达",
   "inspector.radarAria": "能力雷达图",
+  "inspector.attributeView": "属性视图",
+  "inspector.attributeCurrent": "当前",
+  "inspector.attributeAtPa": "PA 满值",
+  "inspector.potentialToggleAria": "显示 PA 满值时的属性",
+  "inspector.potentialTarget": "目标 PA {pa}",
+  "inspector.potentialBasis": "基准 {position} · 偏移 {shift} 原始点 · RCA {rca}",
+  "inspector.potentialNote":
+    "假设 CA 达到 PA 后的平衡估算。FM 会近似均匀地重新分配 CA 权重属性；领导力和勇敢可能变化较小。这不是成长时间表。",
+  "inspector.potentialAgeWarning":
+    "球员 {age} 岁，身体属性可能在达到 PA 前开始下降。",
+  "inspector.potentialUnreachable": "目标超出 1–100 上限的可达范围，显示最接近的数值。",
   "inspector.personality": "性格",
   "inspector.hiddenWarning":
     "这些数值通常只在游戏内教练报告或编辑器中出现。请仅用于单机分析，不要用于线上联赛。",

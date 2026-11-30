@@ -60,6 +60,14 @@
 - System-generated players are identified by the game's Unique ID range
   (`2,002,000,000` and above). A generated person that reuses a deleted database
   ID cannot be told apart from a database person by the save alone.
+- The Attributes tab's **At PA** projection is a conditional equilibrium
+  estimate. It assumes FM rebalances CA-weighted attributes with a nearly uniform
+  raw shift, holds feet, position familiarity and zero-weight attributes fixed,
+  and uses the best current RCA position as the basis. It does not predict
+  whether or when a player reaches PA; age, training, playing time, hidden
+  attributes and injuries decide that. Leadership and bravery can move less than
+  the common shift, and an older player's physical attributes may decline before
+  PA is reached.
 - Monthly club finances, corporate facilities and the detailed facility ratings
   exist only for the league nations the save tracks. In the reference FM27 save
   that is 118–122 clubs out of more than 26,000; other clubs show their basic

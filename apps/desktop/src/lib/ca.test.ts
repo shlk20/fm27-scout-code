@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estimateCaExact } from "./ca";
+import { estimateCaExact, projectPotentialExact } from "./ca";
 import { ATTRIBUTE_LABELS, type Attributes, type Positions } from "./types";
 
 const ALL_65: Attributes = Object.fromEntries(
@@ -145,5 +145,83 @@ describe("exact RCA formula", () => {
       right_foot: 50,
     });
     expect(estimate?.position_cost).toBe(8);
+  });
+});
+
+describe("potential projection", () => {
+  it("shifts weighted attributes uniformly until RCA reaches PA", () => {
+    const projection = projectPotentialExact({
+      attributes: ALL_65,
+      positions: positions({ stc: 20 }),
+      position: "STC",
+      left_foot: 100,
+      right_foot: 50,
+      current_ca: 135,
+      potential_ability: 180,
+    });
+
+    expect(projection).not.toBeNull();
+    expect(projection?.position).toBe("STC");
+    expect(projection?.current_rca).toBe(135);
+    expect(projection?.reachable).toBe(true);
+    expect(Math.abs((projection?.projected_rca ?? 0) - 180)).toBeLessThanOrEqual(2);
+    expect(projection?.shift).toBeGreaterThan(0);
+
+    const shift = projection!.shift;
+    expect(projection?.attributes.finishing).toBe(Math.min(100, 65 + shift));
+    expect(projection?.attributes.pace).toBe(Math.min(100, 65 + shift));
+    expect(projection?.attributes.determination).toBe(65);
+    expect(projection?.attributes.flair).toBe(65);
+  });
+
+  it("respects the 1–100 attribute cap", () => {
+    const projection = projectPotentialExact({
+      attributes: { ...ALL_65, finishing: 95 },
+      positions: positions({ stc: 20 }),
+      position: "STC",
+      left_foot: 100,
+      right_foot: 50,
+      current_ca: 135,
+      potential_ability: 200,
+    });
+
+    expect(projection?.attributes.finishing).toBe(100);
+    expect(
+      Object.values(projection?.attributes ?? {}).every(
+        (value) => value >= 1 && value <= 100,
+      ),
+    ).toBe(true);
+    expect(Math.abs((projection?.projected_rca ?? 0) - 200)).toBeLessThanOrEqual(2);
+  });
+
+  it("returns the current attributes when RCA already matches the target", () => {
+    const projection = projectPotentialExact({
+      attributes: ALL_65,
+      positions: positions({ stc: 20 }),
+      position: "STC",
+      left_foot: 100,
+      right_foot: 50,
+      current_ca: 135,
+      potential_ability: 135,
+    });
+
+    expect(projection?.shift).toBe(0);
+    expect(projection?.current_rca).toBe(135);
+    expect(projection?.projected_rca).toBe(135);
+    expect(projection?.attributes).toEqual(ALL_65);
+  });
+
+  it("returns null without a valid position", () => {
+    expect(
+      projectPotentialExact({
+        attributes: ALL_65,
+        positions: positions({}),
+        position: null,
+        left_foot: 100,
+        right_foot: 50,
+        current_ca: 135,
+        potential_ability: 180,
+      }),
+    ).toBeNull();
   });
 });

@@ -12,6 +12,7 @@ use fm27_core::editor::{
 use fm27_core::export::ExportWriter;
 use fm27_core::metadata::read_metadata;
 use fm27_core::model::{Attributes, ClubDetail, Positions, SponsorshipOverview};
+use fm27_core::potential::{PotentialProjection, project_attributes};
 use fm27_core::store::{
     CacheCleanupReport, CacheStats, ClubFilterOptions, ClubPage, ClubQuery, FilterOptions,
     PlayerPage, PlayerQuery, SaveRecord, SnapshotPoint, SquadAnalysis, StaffFilterOptions,
@@ -95,6 +96,24 @@ struct CaEstimateRequest {
     /// Internal 1–100 foot values.
     left_foot: u8,
     right_foot: u8,
+}
+
+#[derive(Debug, Deserialize)]
+struct PotentialProjectionRequest {
+    /// Internal 1–100 attribute values keyed by attribute name.
+    attributes: BTreeMap<String, u8>,
+    /// Full 15-position familiarity table (0–20).
+    positions: BTreeMap<String, u8>,
+    /// Optional single position; omitted means the best current RCA position.
+    #[serde(default)]
+    position: Option<String>,
+    /// Internal 1–100 foot values.
+    left_foot: u8,
+    right_foot: u8,
+    /// CA stored in the save.
+    current_ca: u16,
+    /// Target potential ability.
+    potential_ability: u16,
 }
 
 #[derive(Debug, Deserialize)]
@@ -537,6 +556,46 @@ fn estimate_player_ca(request: CaEstimateRequest) -> Result<CaEstimate, String> 
     estimate.ok_or_else(|| {
         format!(
             "cannot estimate CA: no valid position in player position table (requested {:?})",
+            request.position
+        )
+    })
+}
+
+#[tauri::command]
+fn project_player_potential(
+    request: PotentialProjectionRequest,
+) -> Result<PotentialProjection, String> {
+    let mut attributes = Attributes::default();
+    for (index, key) in fm27_core::layout::ATTRIBUTE_KEYS.iter().enumerate() {
+        attributes.values[index] = request
+            .attributes
+            .get(*key)
+            .copied()
+            .unwrap_or(1)
+            .clamp(1, 100);
+    }
+
+    let mut positions = Positions::default();
+    for (index, key) in fm27_core::layout::POSITION_KEYS.iter().enumerate() {
+        positions.values[index] = request.positions.get(*key).copied().unwrap_or(0).min(20);
+    }
+
+    let position = request
+        .position
+        .as_deref()
+        .filter(|position| !position.eq_ignore_ascii_case("AUTO"));
+    project_attributes(
+        &attributes,
+        &positions,
+        request.left_foot,
+        request.right_foot,
+        request.current_ca,
+        request.potential_ability,
+        position,
+    )
+    .ok_or_else(|| {
+        format!(
+            "cannot project attributes: no valid position in player position table (requested {:?})",
             request.position
         )
     })
@@ -1318,6 +1377,7 @@ pub fn run() {
             preview_transfer,
             preview_release,
             estimate_player_ca,
+            project_player_potential,
             trait_options,
             player_roles,
             growth_history,
@@ -1380,6 +1440,31 @@ mod tests {
         assert_eq!(estimate.estimated_ca, 135);
         assert_eq!(estimate.initial_ca, 136);
         assert_eq!(estimate.position_cost, 0);
+    }
+
+    #[test]
+    fn projects_attributes_to_potential_ability() {
+        let request = PotentialProjectionRequest {
+            attributes: fm27_core::layout::ATTRIBUTE_KEYS
+                .iter()
+                .map(|key| ((*key).to_owned(), 65))
+                .collect(),
+            positions: fm27_core::layout::POSITION_KEYS
+                .iter()
+                .map(|key| ((*key).to_owned(), if *key == "stc" { 20 } else { 0 }))
+                .collect(),
+            position: Some("STC".to_owned()),
+            left_foot: 100,
+            right_foot: 50,
+            current_ca: 135,
+            potential_ability: 180,
+        };
+        let projection = project_player_potential(request).expect("projection");
+        assert_eq!(projection.position, "STC");
+        assert_eq!(projection.current_rca, 135);
+        assert!(projection.reachable);
+        assert!(projection.shift > 0);
+        assert!((i32::from(projection.projected_rca) - 180).abs() <= 2);
     }
 
     #[test]

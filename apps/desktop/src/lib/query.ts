@@ -15,6 +15,7 @@ import {
   getStaffFilterOptions,
   getSquadAnalysis,
   listSaves,
+  projectPlayerPotential,
   queryStaff,
   queryClubs,
   queryPlayers,
@@ -25,7 +26,9 @@ import {
 } from "./api";
 import type {
   ClubQuery,
+  Player,
   PlayerQuery,
+  PotentialProjectionRequest,
   ScoutRequest,
   SortRule,
   StaffQuery,
@@ -428,6 +431,39 @@ export function useGrowthHistory(uid: number | null) {
     queryFn: () => getGrowthHistory(saveId!, uid!),
     enabled: saveId != null && uid != null,
     staleTime: 60_000,
+  });
+}
+
+/**
+ * Attribute projection at PA for the selected player.
+ *
+ * The request is stateless, so the query key includes it: an edit that changes
+ * attributes without changing CA/PA still produces a fresh projection.
+ */
+export function usePlayerPotential(player: Player | null, enabled: boolean) {
+  const saveId = useAppStore((state) => state.saveId);
+  const request: PotentialProjectionRequest | null = player
+    ? {
+        attributes: player.raw_attributes,
+        positions: player.positions,
+        position: null,
+        left_foot: player.raw_left_foot,
+        right_foot: player.raw_right_foot,
+        current_ca: player.ca,
+        potential_ability: player.pa ?? player.ca,
+      }
+    : null;
+  return useQuery({
+    queryKey: ["player-potential", saveId, player?.uid, request],
+    queryFn: () => projectPlayerPotential(request!),
+    enabled:
+      enabled &&
+      saveId != null &&
+      request != null &&
+      player?.pa != null &&
+      player.pa > player.ca,
+    staleTime: 60_000,
+    retry: false,
   });
 }
 

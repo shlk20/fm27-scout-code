@@ -173,6 +173,7 @@ cargo build --release -p fm27-cli
 
 - `roles.rs` computes 29 FM-style role scores from display attributes and position familiarity; the best role is stored on the player row.
 - `ability.rs` implements the community RCA (recommended CA) estimator used by the editor's budget card.
+- `potential.rs` projects visible attributes to PA with a uniform raw shift over the position's CA-weighted attributes, solved against the RCA estimator. It is a conditional equilibrium estimate, not a growth timeline; `apps/desktop/src/lib/ca.ts` mirrors it for browser mode.
 - `moneyball.rs` is the Value Finder: role/CA quality versus transfer value + three years of wages, with position-group percentiles, confidence and risk flags.
 - `season_stats.rs` decodes 155-byte season-stat lines from the unlisted span frame; `stats_moneyball.rs` turns them into per-90 metrics and two models: `core` (fields present for every player) and `advanced` (only rows with `advanced_available`, because FM zeroes the advanced block for roughly 37% of players).
 - Percentiles are always computed across the full candidate set before request filters are applied, so changing a filter does not move every player's rank. Unknown transfer values and wages are never treated as zero; they are excluded or flagged.

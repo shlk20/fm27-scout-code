@@ -25,7 +25,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { useGrowthHistory, usePlayerDetail, usePlayerRoles } from "@/lib/query";
+import { useGrowthHistory, usePlayerDetail, usePlayerPotential, usePlayerRoles } from "@/lib/query";
 import { copyTextToClipboard } from "@/lib/api";
 import type { Attributes, Player, Positions, RoleScore, SnapshotPoint } from "@/lib/types";
 import { ATTRIBUTE_GROUPS, POSITION_LABELS } from "@/lib/types";
@@ -46,6 +46,7 @@ import {
   attributeTone,
   caLabelClass,
   cn,
+  displayAttributeValue,
   formatDate,
   initials,
   paTone,
@@ -632,6 +633,25 @@ function AttributesPanel({
   max: number;
 }) {
   const { t, locale } = useI18n();
+  const dataMode = useAppStore((state) => state.dataMode);
+  const [potentialUid, setPotentialUid] = useState<number | null>(null);
+  const showPotential = potentialUid === player.uid;
+  const canProject = dataMode === "full" && player.pa != null && player.pa > player.ca;
+  const { data: projection } = usePlayerPotential(player, canProject);
+  const projectionAvailable = canProject && projection != null;
+
+  const projectedAttributes = projection
+    ? max === 20
+      ? Object.fromEntries(
+          Object.entries(projection.attributes).map(([key, value]) => [
+            key,
+            displayAttributeValue(value),
+          ]),
+        )
+      : projection.attributes
+    : null;
+  const activeAttributes =
+    showPotential && projectedAttributes ? projectedAttributes : attributes;
   const isGoalkeeper = player.natural_positions.includes("GK") || player.positions.gk >= 15;
   const groups = isGoalkeeper
     ? [
@@ -644,13 +664,78 @@ function AttributesPanel({
   const radarKeys = isGoalkeeper
     ? ["handling", "reflexes", "aerial_reach", "command_of_area", "kicking", "one_on_ones"]
     : ["passing", "dribbling", "finishing", "tackling", "vision", "pace"];
+  const shiftLabel =
+    projection && projection.shift > 0 ? `+${projection.shift}` : String(projection?.shift ?? 0);
+  const toggleClass = (active: boolean) =>
+    cn(
+      "focus-ring rounded-[5px] px-2 py-1 text-[10px] font-medium transition-colors",
+      active
+        ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+        : "text-[var(--muted)] hover:text-[var(--ink)]",
+    );
   return (
     <div className="space-y-4 px-4 py-3">
+      {projectionAvailable && (
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[9px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+            {t("inspector.attributeView")}
+          </span>
+          <div
+            role="group"
+            aria-label={t("inspector.potentialToggleAria")}
+            className="flex rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-0.5"
+          >
+            <button
+              type="button"
+              aria-pressed={!showPotential}
+              onClick={() => setPotentialUid(null)}
+              className={toggleClass(!showPotential)}
+            >
+              {t("inspector.attributeCurrent")}
+            </button>
+            <button
+              type="button"
+              aria-pressed={showPotential}
+              onClick={() => setPotentialUid(player.uid)}
+              className={toggleClass(showPotential)}
+            >
+              {t("inspector.attributeAtPa")}
+            </button>
+          </div>
+        </div>
+      )}
+      {projectionAvailable && showPotential && projection && (
+        <div className="rounded-lg border border-[var(--accent-line)] bg-[var(--accent-soft)]/40 px-2.5 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="font-semibold text-[var(--accent-strong)]">
+              {t("inspector.potentialTarget", { pa: projection.target_ca })}
+            </span>
+            <span>·</span>
+            <span>
+              {t("inspector.potentialBasis", {
+                position: projection.position,
+                shift: shiftLabel,
+                rca: projection.projected_rca,
+              })}
+            </span>
+          </div>
+          <p className="mt-1">{t("inspector.potentialNote")}</p>
+          {player.age != null && player.age >= 30 && (
+            <p className="mt-1 text-[var(--gold)]">
+              {t("inspector.potentialAgeWarning", { age: player.age })}
+            </p>
+          )}
+          {!projection.reachable && (
+            <p className="mt-1 text-[var(--danger)]">{t("inspector.potentialUnreachable")}</p>
+          )}
+        </div>
+      )}
       <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
         <div className="border-b border-[var(--line)] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--muted)]">
           {t("inspector.radar")}
+          {projectionAvailable && showPotential ? ` · ${t("inspector.attributeAtPa")}` : ""}
         </div>
-        <AttributeRadar values={attributes} keys={radarKeys} max={max} />
+        <AttributeRadar values={activeAttributes} keys={radarKeys} max={max} />
       </div>
       {groups.map((group) => (
         <div key={group.labelKey}>
@@ -661,9 +746,15 @@ function AttributesPanel({
             {group.keys.map((key) => (
               <AttributeRow
                 key={key}
+                testId={`attribute-${key}`}
                 label={attributeLabel(key, locale)}
-                value={attributes[key] ?? 0}
+                value={activeAttributes[key] ?? 0}
                 max={max}
+                delta={
+                  showPotential && projection
+                    ? (activeAttributes[key] ?? 0) - (attributes[key] ?? 0)
+                    : undefined
+                }
               />
             ))}
           </div>
@@ -693,10 +784,22 @@ function AttributesPanel({
   );
 }
 
-function AttributeRow({ label, value, max }: { label: string; value: number; max: number }) {
+function AttributeRow({
+  label,
+  value,
+  max,
+  delta,
+  testId,
+}: {
+  label: string;
+  value: number;
+  max: number;
+  delta?: number;
+  testId?: string;
+}) {
   const tone = attributeTone(max === 20 ? value : Math.round(value / 5));
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5" data-testid={testId}>
       <span className="w-[68px] shrink-0 truncate text-[10px] text-[var(--muted)]">{label}</span>
       <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-3)]">
         <div
@@ -704,7 +807,27 @@ function AttributeRow({ label, value, max }: { label: string; value: number; max
           style={{ width: `${Math.max(4, Math.min(100, (value / max) * 100))}%` }}
         />
       </div>
-      <span className="w-6 text-right font-mono text-[10px] font-semibold text-[var(--ink)]">{value}</span>
+      <span
+        className="w-6 text-right font-mono text-[10px] font-semibold text-[var(--ink)]"
+        data-testid={testId ? `${testId}-value` : undefined}
+      >
+        {value}
+      </span>
+      {delta !== undefined && (
+        <span
+          className={cn(
+            "w-5 shrink-0 text-right font-mono text-[8px]",
+            delta === 0
+              ? "text-[var(--muted)]"
+              : delta > 0
+                ? "text-[var(--success)]"
+                : "text-[var(--danger)]",
+          )}
+          data-testid={testId ? `${testId}-delta` : undefined}
+        >
+          {delta === 0 ? "" : delta > 0 ? `+${delta}` : delta}
+        </span>
+      )}
     </div>
   );
 }

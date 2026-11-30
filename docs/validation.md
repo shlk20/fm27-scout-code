@@ -98,6 +98,22 @@ FM27_TEST_SAVE="/path/to/save.fm" \
   cargo test -p fm27-core --release -- --ignored
 ```
 
+## PA attribute projection
+
+```bash
+FM27_TEST_SAVE="/path/to/save.fm" \
+  cargo test -p fm27-core --release --test potential_real_save -- --ignored --nocapture
+```
+
+The projection solver applies a uniform raw shift to the position-weighted
+attributes until RCA reaches PA. On the local `27.0.0` editor-test save with
+48,022 concrete-PA players, every target was reachable; the projected RCA
+differed from PA by 0.94 CA points on average and at most 2. The uniform-shift
+calibration comes from the paired editor-test saves in
+[editor-test-plan.md](editor-test-plan.md): compared with the observed
+month-later attributes, the raw per-attribute MAE was 0.44–1.34 (0.33–0.80
+excluding leadership/bravery).
+
 The ignored tests check the counts, Modrić's fields, nation names, gender split, role scores,
 suspensions, injury history, SQLite query/filter behavior, facet counts, multi-column sorting,
 growth snapshots, squad depth, wonderkid filtering, full 46,273-row export,
