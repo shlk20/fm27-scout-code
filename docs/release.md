@@ -15,7 +15,7 @@ FM27 Scout 通过 GitHub Actions 发布**未签名、未公证**的 Universal DM
 node scripts/version.mjs 1.2.0
 git add Cargo.toml Cargo.lock apps/desktop/package.json
 git commit -m "chore: release v1.2.0"
-git tag v1.2.0
+git tag -a v1.2.0 -m "v1.2.0"   # annotated: --follow-tags skips lightweight tags
 git push --follow-tags
 ```
 
