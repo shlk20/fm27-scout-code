@@ -39,3 +39,28 @@ test("player inspector shows other nationalities", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("player positions appear as rated markers on a pitch", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("fm27scout.language.v1", "en");
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open last save" }).click();
+
+  await page.getByPlaceholder("Search players, clubs…").fill("Modrić");
+  await page.locator("tbody tr", { hasText: "Luka Modrić" }).first().click();
+  const inspector = page.locator("aside").last();
+  await inspector.getByRole("button", { name: "Positions", exact: true }).click();
+
+  const pitch = inspector.getByRole("list", { name: "Position ratings" });
+  await expect(pitch).toBeVisible();
+  await expect(pitch.getByRole("listitem")).toHaveCount(14);
+  await expect(
+    pitch.getByRole("listitem", { name: "MC: 20", exact: true }),
+  ).toBeVisible();
+  await expect(
+    pitch.getByRole("listitem", { name: "ST: 1", exact: true }),
+  ).toBeVisible();
+  await expect(inspector).toContainText("Natural ≥ 18");
+  await expect(inspector).toContainText("Accomplished 15–17");
+});

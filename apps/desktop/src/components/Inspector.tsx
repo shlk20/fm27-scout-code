@@ -28,7 +28,7 @@ import {
 import { useGrowthHistory, usePlayerDetail, usePlayerPotential, usePlayerRoles } from "@/lib/query";
 import { copyTextToClipboard } from "@/lib/api";
 import type { Attributes, Player, Positions, RoleScore, SnapshotPoint } from "@/lib/types";
-import { ATTRIBUTE_GROUPS, POSITION_LABELS } from "@/lib/types";
+import { ATTRIBUTE_GROUPS } from "@/lib/types";
 import {
   attributeLabel,
   clauseKindLabel,
@@ -53,6 +53,7 @@ import {
 } from "@/lib/utils";
 import { useAppStore } from "@/store/app";
 import { AttributeRadar } from "./AttributeRadar";
+import { PositionPitch } from "./PositionPitch";
 import { Badge, Button, EmptyState, Switch } from "./ui";
 
 type Tab = "attributes" | "roles" | "positions" | "growth" | "contract";
@@ -1273,41 +1274,11 @@ function PositionsPanel({ positions }: { positions: Positions }) {
       <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
         {t("inspector.positionRatings")}
       </div>
-      <div className="grid grid-cols-3 gap-1.5">
-        {POSITION_ROWS.flat().map((position, index) =>
-          position ? (
-            <div
-              key={position}
-              className={cn(
-                "flex flex-col items-center justify-center rounded-lg border py-2",
-                (positions[position as keyof Positions] ?? 0) >= 18
-                  ? "border-[var(--accent-line)] bg-[var(--accent-soft)]"
-                  : "border-[var(--line)] bg-[var(--surface-2)]",
-              )}
-            >
-              <span className="font-mono text-[9px] font-bold text-[var(--muted)]">
-                {POSITION_LABELS[position]}
-              </span>
-              <span
-                className={cn(
-                  "font-mono text-[14px] font-bold",
-                  (positions[position as keyof Positions] ?? 0) >= 18
-                    ? "text-[var(--accent-strong)]"
-                    : "text-[var(--muted)]",
-                )}
-              >
-                {positions[position as keyof Positions] ?? 1}
-              </span>
-            </div>
-          ) : (
-            <div key={`blank-${index}`} />
-          ),
-        )}
-      </div>
-      <div className="mt-2 flex items-center gap-2 text-[10px] text-[var(--muted)]">
+      <PositionPitch positions={positions} />
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-[var(--muted)]">
         <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)]" />{" "}
         {t("inspector.natural")}
-        <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[var(--line-strong)]" />{" "}
+        <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[var(--gold-raw)]" />{" "}
         {t("inspector.accomplished")}
       </div>
     </div>
@@ -1549,12 +1520,3 @@ function ContractPanel({ player, gameDate }: { player: Player; gameDate: string 
     </div>
   );
 }
-
-const POSITION_ROWS: (string | null)[][] = [
-  [null, "stc", null],
-  ["aml", "amc", "amr"],
-  ["ml", "mc", "mr"],
-  ["wbl", "dm", "wbr"],
-  ["dl", "dc", "dr"],
-  [null, "gk", null],
-];
