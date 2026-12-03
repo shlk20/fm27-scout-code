@@ -62,19 +62,19 @@ export function StaffInspector() {
 
   return (
     <aside className="flex h-full w-[372px] shrink-0 flex-col border-l border-[var(--line)] bg-[var(--surface)]">
-      <div className="flex items-center gap-2 border-b border-[var(--line)] px-3 py-2 text-[11px] font-semibold text-[var(--muted)]">
-        <BriefcaseBusiness size={13} className="text-[var(--accent)]" />
+      <div className="flex items-center gap-2 border-b border-[var(--line)] px-3.5 py-2.5 text-[11px] font-semibold text-[var(--ink)]">
+        <BriefcaseBusiness size={13} className="text-[var(--ink)]" />
         {t("staff.inspector.profile")}
       </div>
 
-      <div className="thin-scroll flex-1 space-y-4 overflow-y-auto px-3 py-3">
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)]/60 p-3">
+      <div className="thin-scroll flex-1 space-y-4 overflow-y-auto overflow-x-hidden px-3 py-3">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-3.5">
           <div className="flex items-start gap-2.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[11px] font-bold text-[var(--muted)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--avatar)] text-[11px] font-black text-[var(--on-avatar)]">
               {initials(staff.name)}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[14px] font-semibold leading-tight text-[var(--ink)]">
+              <div className="font-display truncate text-[16px] leading-tight text-[var(--ink)]">
                 {staff.name ?? t("common.unnamedStaff")}
               </div>
               <div className="mt-0.5 text-[10px] text-[var(--muted)]">
@@ -210,7 +210,7 @@ export function StaffInspector() {
 
 function AttributeCell({ label, value }: { label: string; value: number | undefined }) {
   return (
-    <div className="flex items-center justify-between gap-1 rounded-[5px] border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-1">
+    <div className="flex items-center justify-between gap-1 rounded-[10px] bg-[var(--surface-2)] px-1.5 py-1">
       <span className="min-w-0 truncate text-[9px] text-[var(--muted)]" title={label}>
         {label}
       </span>
@@ -302,7 +302,7 @@ function PersonalitySection({ staff }: { staff: StaffRow }) {
 
 function KeyValue({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2 rounded-[5px] border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-1">
+    <div className="flex items-center justify-between gap-2 rounded-[10px] bg-[var(--surface-2)] px-1.5 py-1">
       <span className="text-[9px] text-[var(--muted)]">{label}</span>
       <span className="font-mono text-[10px] font-medium text-[var(--ink)]">{value}</span>
     </div>

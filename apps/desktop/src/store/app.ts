@@ -17,6 +17,7 @@ import {
 const SAVED_VIEWS_KEY = "fm27scout.views.v1";
 const LANGUAGE_KEY = "fm27scout.language.v1";
 const CURRENCY_KEY = "fm27scout.currency.v1";
+const PALETTE_KEY = "fm27scout.palette.v1";
 
 export interface AttributeRule {
   id: string;
@@ -196,6 +197,7 @@ export interface SavedView {
 }
 
 export type Theme = "system" | "light" | "dark";
+export type Palette = "wise" | "classic";
 export type DisplayMode = "display" | "raw";
 export type DataMode = "full" | "fair_play" | "moneyball";
 
@@ -277,6 +279,7 @@ interface AppState {
   dataMode: DataMode;
   displayMode: DisplayMode;
   theme: Theme;
+  palette: Palette;
   language: Language;
   currency: CurrencyCode;
   sidebarOpen: boolean;
@@ -334,6 +337,7 @@ interface AppState {
   clearCompare: () => void;
   setDisplayMode: (mode: DisplayMode) => void;
   setTheme: (theme: Theme) => void;
+  setPalette: (palette: Palette) => void;
   setLanguage: (language: Language) => void;
   setCurrency: (currency: CurrencyCode) => void;
   setSidebarOpen: (open: boolean) => void;
@@ -388,6 +392,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   dataMode: "full",
   displayMode: "display",
   theme: "system",
+  palette: loadPalette(),
   language: loadLanguage(),
   currency: loadCurrency(),
   sidebarOpen: true,
@@ -736,6 +741,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   clearCompare: () => set({ compareUids: [] }),
   setDisplayMode: (displayMode) => set({ displayMode }),
   setTheme: (theme) => set({ theme }),
+  setPalette: (palette) => {
+    persistPalette(palette);
+    set({ palette });
+  },
   setLanguage: (language) => {
     persistLanguage(language);
     set({ language });
@@ -819,6 +828,26 @@ function persistLanguage(language: Language) {
     window.localStorage.setItem(LANGUAGE_KEY, language);
   } catch {
     // Local storage can be unavailable in hardened webviews; the language still
+    // applies for the current session.
+  }
+}
+
+export function loadPalette(): Palette {
+  if (typeof window === "undefined") return "wise";
+  try {
+    const value = window.localStorage.getItem(PALETTE_KEY);
+    return value === "classic" ? "classic" : "wise";
+  } catch {
+    return "wise";
+  }
+}
+
+function persistPalette(palette: Palette) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(PALETTE_KEY, palette);
+  } catch {
+    // Local storage can be unavailable in hardened webviews; the palette still
     // applies for the current session.
   }
 }

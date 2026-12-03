@@ -91,12 +91,12 @@ export function Toolbar() {
   };
 
   return (
-    <header className="titlebar-drag relative z-40 flex h-11 shrink-0 items-center gap-2 border-b border-[var(--line)] bg-[var(--surface)]/95 px-3 pl-[86px] backdrop-blur">
+    <header className="titlebar-drag relative z-40 flex h-12 shrink-0 items-center gap-2 border-b border-[var(--line)] bg-[var(--surface)] px-3 pl-[86px]">
       <div className="no-drag flex items-center gap-2">
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-8 w-8"
           onClick={() => setSidebarOpen(!sidebarOpen)}
           aria-label={sidebarOpen ? t("toolbar.hideSidebar") : t("toolbar.showSidebar")}
           title={sidebarOpen ? t("toolbar.hideSidebar") : t("toolbar.showSidebar")}
@@ -108,9 +108,9 @@ export function Toolbar() {
           <button
             type="button"
             onClick={() => setSaveMenuOpen((value) => !value)}
-            className="focus-ring flex h-8 items-center gap-2 rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 text-left transition-colors hover:border-[var(--line-strong)]"
+            className="focus-ring flex h-8 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-3 text-left transition-colors hover:border-[var(--ink)]"
           >
-            <Database size={13} className="text-[var(--accent)]" />
+            <Database size={13} className="text-[var(--ink)]" />
             <span className="max-w-[220px] truncate text-[11px] font-semibold text-[var(--ink)]">
               {summary?.save_name ?? t("toolbar.noSave")}
             </span>
@@ -120,13 +120,13 @@ export function Toolbar() {
             <ChevronDown size={12} className="text-[var(--muted)]" />
           </button>
           {saveMenuOpen && (
-            <div className="absolute left-0 top-[calc(100%+5px)] z-40 w-[360px] overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]">
-              <div className="border-b border-[var(--line)] px-3 py-2">
+            <div className="absolute left-0 top-[calc(100%+6px)] z-40 w-[372px] overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]">
+              <div className="border-b border-[var(--line)] px-4 py-2.5">
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                   {t("toolbar.recentSaves")}
                 </div>
               </div>
-              <div className="max-h-[320px] overflow-auto p-1.5">
+              <div className="max-h-[320px] overflow-auto p-2">
                 {saves.length === 0 && (
                   <div className="px-2 py-4 text-center text-[11px] text-[var(--muted)]">
                     {t("toolbar.noCachedSaves")}
@@ -140,9 +140,9 @@ export function Toolbar() {
                       setSaveMenuOpen(false);
                       void openPath(save.path);
                     }}
-                    className="flex w-full items-start gap-2 rounded-[8px] px-2 py-2 text-left hover:bg-[var(--surface-2)]"
+                    className="flex w-full items-start gap-2.5 rounded-[16px] px-2.5 py-2 text-left transition-colors hover:bg-[var(--surface-2)]"
                   >
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)] text-[var(--accent)]">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                       <Database size={13} />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -167,37 +167,37 @@ export function Toolbar() {
                   </button>
                 ))}
               </div>
-              <div className="border-t border-[var(--line)] p-1.5">
+              <div className="border-t border-[var(--line)] p-2">
                 <button
                   type="button"
                   onClick={() => {
                     setSaveMenuOpen(false);
                     void chooseAndOpen();
                   }}
-                  className="flex w-full items-center gap-2 rounded-[7px] px-2 py-2 text-[11px] font-medium text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
+                  className="flex w-full items-center gap-2 rounded-full bg-[var(--primary)] px-3 py-2 text-[11px] font-semibold text-[var(--on-primary)] transition-colors hover:bg-[var(--primary-strong)]"
                 >
                   <FolderOpen size={13} />
                   {t("toolbar.openOther")}
-                  <span className="ml-auto kbd">⌘O</span>
+                  <span className="ml-auto rounded-md bg-black/10 px-1.5 py-0.5 font-mono text-[10px]">⌘O</span>
                 </button>
               </div>
             </div>
           )}
         </div>
 
-        <Button variant="secondary" size="sm" onClick={() => void chooseAndOpen()} className="h-8">
+        <Button variant="primary" size="sm" onClick={() => void chooseAndOpen()} className="h-8">
           <FilePlus2 size={13} />
           {t("toolbar.open")}
         </Button>
 
-        <div className="flex h-8 items-center rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-0.5">
+        <div className="flex h-8 items-center rounded-full bg-[var(--surface-2)] p-1">
           <button
             type="button"
             onClick={() => setViewMode("players")}
             className={cn(
-              "focus-ring flex h-6 items-center gap-1 rounded-[5px] px-2 text-[10px] font-medium transition-colors",
+              "focus-ring flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-colors",
               viewMode === "players"
-                ? "bg-[var(--surface)] text-[var(--ink)] shadow-sm"
+                ? "bg-[var(--active)] text-[var(--on-active)]"
                 : "text-[var(--muted)] hover:text-[var(--ink)]",
             )}
           >
@@ -208,9 +208,9 @@ export function Toolbar() {
             type="button"
             onClick={() => setViewMode("clubs")}
             className={cn(
-              "focus-ring flex h-6 items-center gap-1 rounded-[5px] px-2 text-[10px] font-medium transition-colors",
+              "focus-ring flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-colors",
               viewMode === "clubs"
-                ? "bg-[var(--surface)] text-[var(--ink)] shadow-sm"
+                ? "bg-[var(--active)] text-[var(--on-active)]"
                 : "text-[var(--muted)] hover:text-[var(--ink)]",
             )}
           >
@@ -221,9 +221,9 @@ export function Toolbar() {
             type="button"
             onClick={() => setViewMode("staff")}
             className={cn(
-              "focus-ring flex h-6 items-center gap-1 rounded-[5px] px-2 text-[10px] font-medium transition-colors",
+              "focus-ring flex h-6 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-colors",
               viewMode === "staff"
-                ? "bg-[var(--surface)] text-[var(--ink)] shadow-sm"
+                ? "bg-[var(--active)] text-[var(--on-active)]"
                 : "text-[var(--muted)] hover:text-[var(--ink)]",
             )}
           >
@@ -234,10 +234,10 @@ export function Toolbar() {
       </div>
 
       <div className="no-drag flex min-w-0 flex-1 items-center justify-center">
-        <div className="relative w-full max-w-[560px]">
+        <div className="relative w-full max-w-[540px]">
           <Search
             size={14}
-            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"
           />
           <Input
             id={
@@ -256,13 +256,13 @@ export function Toolbar() {
                   ? t("toolbar.searchStaffPlaceholder")
                   : t("toolbar.searchPlaceholder")
             }
-            className="h-8 pl-8 pr-16"
+            className="h-8 rounded-full border-[var(--line)] bg-[var(--surface-2)] pl-8 pr-16 focus:bg-[var(--surface)]"
           />
-          <div className="pointer-events-none absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
+          <div className="pointer-events-none absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
             {search ? (
               <button
                 type="button"
-                className="pointer-events-auto rounded p-0.5 text-[var(--muted)] hover:text-[var(--ink)]"
+                className="pointer-events-auto rounded-full p-0.5 text-[var(--muted)] hover:text-[var(--ink)]"
                 onClick={() => updateSearch("")}
                 aria-label={t("toolbar.clearSearch")}
               >
@@ -286,13 +286,13 @@ export function Toolbar() {
           >
             <ClipboardList size={13} />
             <span className="hidden xl:inline">{t("toolbar.pendingShort")}</span>
-            <span className="rounded-full bg-black/10 px-1 font-mono text-[9px]">
+            <span className="rounded-full bg-black/10 px-1.5 font-mono text-[9px]">
               {pendingCount}
             </span>
           </Button>
         )}
         <Button
-          variant={compareUids.length > 0 ? "gold" : "ghost"}
+          variant={compareUids.length > 0 ? "primary" : "ghost"}
           size="sm"
           className="h-8"
           disabled={compareUids.length < 2}
@@ -302,12 +302,12 @@ export function Toolbar() {
           <GitCompareArrows size={13} />
           <span className="hidden xl:inline">{t("toolbar.compareShort")}</span>
           {compareUids.length > 0 && (
-            <span className="rounded-full bg-black/10 px-1 font-mono text-[9px]">{compareUids.length}</span>
+            <span className="rounded-full bg-black/10 px-1.5 font-mono text-[9px]">{compareUids.length}</span>
           )}
         </Button>
         <div className="mx-0.5 h-4 w-px bg-[var(--line)]" />
         <Button
-          variant="ghost"
+          variant="secondary"
           size="sm"
           className="h-8"
           onClick={() => setAnalysisOpen(true)}
@@ -319,7 +319,7 @@ export function Toolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-8 w-8"
           onClick={() => setExportOpen(true)}
           title={t("toolbar.export")}
         >
@@ -328,7 +328,7 @@ export function Toolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-8 w-8"
           onClick={() => setSettingsOpen(true)}
           title={t("toolbar.settings")}
         >
@@ -337,7 +337,7 @@ export function Toolbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7"
+          className="h-8 w-8"
           onClick={() => setHelpOpen(true)}
           title={t("toolbar.help")}
         >

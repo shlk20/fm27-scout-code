@@ -126,7 +126,7 @@ export function AnalysisDialog() {
         </>
       }
     >
-      <div className="flex gap-1 border-b border-[var(--line)] px-4 pt-3">
+      <div className="flex flex-wrap gap-1 border-b border-[var(--line)] px-4 py-2.5">
         {[
           ["overview", t("analysis.tab.overview"), <Users size={12} key="overview" />],
           ...(dataMode === "full"
@@ -147,10 +147,10 @@ export function AnalysisDialog() {
             type="button"
             onClick={() => setTab(value as AnalysisTab)}
             className={cn(
-              "focus-ring flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-[11px] font-medium transition-colors",
+              "focus-ring flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors",
               tab === value
-                ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--accent-strong)]"
-                : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
+                ? "bg-[var(--active)] text-[var(--on-active)]"
+                : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
             )}
           >
             {icon}
@@ -624,15 +624,15 @@ function SquadPanel({
         />
       </div>
       <div className="grid gap-3 md:grid-cols-3">
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <SectionTitle>{t("analysis.positionDepth")}</SectionTitle>
           <BandBars bands={data.position_groups} tone="accent" compact />
         </div>
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <SectionTitle>{t("analysis.ageStructure")}</SectionTitle>
           <BandBars bands={data.age_bands} tone="gold" compact />
         </div>
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <SectionTitle>{t("analysis.contractExpiry")}</SectionTitle>
           <BandBars bands={data.contract_years} tone="blue" compact />
         </div>
@@ -1075,7 +1075,7 @@ function StatsMoneyballPanel({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
         <div className="flex flex-wrap items-end gap-2.5">
           <ValueFilter label={t("analysis.stats.model")} className="w-[180px]">
             <Select
@@ -1374,7 +1374,7 @@ function StatsMoneyballPanel({
       ) : rows.length === 0 ? (
         <EmptyHint text={t("analysis.stats.empty")} />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[var(--line)]">
+        <div className="overflow-hidden rounded-[16px] border border-[var(--line)]">
           <div
             ref={tableScroll}
             data-testid="stats-moneyball-scroll"
@@ -1989,7 +1989,7 @@ function ValueFinderPanel({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
         <div className="flex flex-wrap items-end gap-2.5">
           <ValueFilter label={t("analysis.value.position")} className="w-[118px]">
             <Select
@@ -2177,7 +2177,7 @@ function ValueFinderPanel({
       ) : rows.length === 0 ? (
         <EmptyHint text={t("analysis.value.empty")} />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[var(--line)]">
+        <div className="overflow-hidden rounded-[16px] border border-[var(--line)]">
           <div
             ref={tableScroll}
             data-testid="value-finder-scroll"
@@ -2460,7 +2460,7 @@ function SortHeader({
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+    <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2">
       <div className="flex items-center gap-1 text-[9px] uppercase tracking-wider text-[var(--muted)]">
         {icon}
         {label}

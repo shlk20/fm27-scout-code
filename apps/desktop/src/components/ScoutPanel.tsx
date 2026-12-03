@@ -294,7 +294,7 @@ export function ScoutPanel({
         </Button>
       </div>
 
-      <div className="flex gap-1 border-b border-[var(--line)]">
+      <div className="flex flex-wrap gap-1 border-b border-[var(--line)] pb-2">
         {VIEWS.map((id) => (
           <button
             key={id}
@@ -302,15 +302,15 @@ export function ScoutPanel({
             data-testid={`scout-view-${id}`}
             onClick={() => setView(id)}
             className={cn(
-              "focus-ring flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-[11px] font-medium transition-colors",
+              "focus-ring flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors",
               view === id
-                ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--accent-strong)]"
-                : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
+                ? "bg-[var(--active)] text-[var(--on-active)]"
+                : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
             )}
           >
             {t(`scout.view.${id}` as TranslationKey)}
             {id === "departures" && data.departures.length > 0 && (
-              <span className="rounded-full bg-[var(--surface-3)] px-1.5 py-0.5 text-[9px]">
+              <span className="rounded-full bg-black/10 px-1.5 py-0.5 text-[9px]">
                 {data.departures.length}
               </span>
             )}
@@ -326,7 +326,7 @@ export function ScoutPanel({
                 {t("scout.position")}
               </div>
               <div
-                className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-1.5"
+                className="grid grid-cols-3 gap-1 rounded-[16px] bg-[var(--surface-2)] p-1.5"
                 role="group"
                 aria-label={t("scout.position")}
               >
@@ -350,10 +350,10 @@ export function ScoutPanel({
                       }
                       style={{ gridColumn: column, gridRow: row }}
                       className={cn(
-                        "focus-ring relative flex h-8 items-center justify-center rounded-md border text-[10px] font-semibold transition-colors",
+                        "focus-ring relative flex h-8 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors",
                         position === key
-                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                          : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent-line)]",
+                          ? "border-transparent bg-[var(--active)] text-[var(--on-active)]"
+                          : "border-transparent bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                       )}
                     >
                       {POSITION_LABELS[key]}
@@ -410,7 +410,7 @@ export function ScoutPanel({
               </Select>
             </label>
 
-            <details className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+            <details className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2">
               <summary className="cursor-pointer text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 {t("scout.filters")}
               </summary>
@@ -518,7 +518,7 @@ export function ScoutPanel({
             ) : null}
 
             {advice.data && advice.data.suggestions.length > 0 && (
-              <div className="overflow-x-auto rounded-lg border border-[var(--line)]">
+              <div className="overflow-x-auto rounded-[12px] border border-[var(--line)]">
                 <table className="w-full table-fixed border-collapse text-[10px]">
                   <thead className="bg-[var(--surface-2)] text-[var(--muted)]">
                     <tr>
@@ -651,7 +651,7 @@ function OwnSquad({
 }) {
   const { t } = useI18n();
   return (
-    <section className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+    <section className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[10px] font-semibold text-[var(--ink)]">{t("scout.own")}</span>
         {line && (
@@ -840,7 +840,7 @@ function DepthTable({
           </span>
         )}
       </div>
-      <div className="overflow-x-auto rounded-lg border border-[var(--line)]">
+      <div className="overflow-x-auto rounded-[12px] border border-[var(--line)]">
         <table className="w-full border-collapse text-[10px]">
           <thead className="bg-[var(--surface-2)] text-[var(--muted)]">
             <tr>
@@ -998,7 +998,7 @@ function DepartureTable({
           {t("scout.departures.empty")}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-[var(--line)]">
+        <div className="overflow-x-auto rounded-[12px] border border-[var(--line)]">
           <table className="w-full border-collapse text-[10px]">
             <thead className="bg-[var(--surface-2)] text-[var(--muted)]">
               <tr>

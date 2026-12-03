@@ -224,7 +224,7 @@ export function PendingEditsDialog() {
             <AlertTriangle size={13} className="mt-0.5 shrink-0" />
             <span>{t("pending.riskWarning")}</span>
           </div>
-          <div className="flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2">
+          <div className="flex items-center justify-between rounded-[12px] bg-[var(--surface-2)] px-3 py-2">
             <div className="flex items-center gap-2 text-[11px] text-[var(--muted)]">
               <ClipboardList size={14} className="text-[var(--accent)]" />
               {summaryText(
@@ -290,7 +290,7 @@ export function PendingEditsDialog() {
               {error}
             </div>
           )}
-          <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+          <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
             {t("pending.note")}
           </div>
         </div>
@@ -308,7 +308,7 @@ function PendingTransferRow({
 }) {
   const { t } = useI18n();
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
+    <div className="rounded-[16px] border border-[var(--line)] bg-[var(--surface)] px-3.5 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[12px] font-semibold text-[var(--ink)]">
@@ -365,7 +365,7 @@ function PendingReleaseRow({
 }) {
   const { t } = useI18n();
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
+    <div className="rounded-[16px] border border-[var(--line)] bg-[var(--surface)] px-3.5 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-[12px] font-semibold text-[var(--ink)]">
@@ -423,7 +423,7 @@ function PendingEditRow({
 }) {
   const { t } = useI18n();
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5">
+    <div className="rounded-[16px] border border-[var(--line)] bg-[var(--surface)] px-3.5 py-3">
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-[12px] font-semibold text-[var(--ink)]">{edit.name}</div>

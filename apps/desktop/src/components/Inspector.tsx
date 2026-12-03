@@ -192,9 +192,9 @@ export function Inspector() {
       className="flex h-full w-[372px] shrink-0 flex-col border-l border-[var(--line)] bg-[var(--surface)]"
       style={tabBarWidth > 0 ? { minWidth: tabBarWidth } : undefined}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-3 py-2">
-        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[11px] font-semibold text-[var(--muted)]">
-          <ClipboardList size={13} className="text-[var(--accent)]" />
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] px-3.5 py-2.5">
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[11px] font-semibold text-[var(--ink)]">
+          <ClipboardList size={13} className="text-[var(--ink)]" />
           {t("inspector.profile")}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -248,17 +248,17 @@ export function Inspector() {
         </div>
       </div>
 
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto">
-        <div className="border-b border-[var(--line)] px-4 pb-4 pt-3">
+      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+        <div className="border-b border-[var(--line)] px-4 pb-4 pt-3.5">
           <div className="flex items-start gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] text-sm font-bold text-[var(--muted)]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--avatar)] text-sm font-black text-[var(--on-avatar)]">
               {initials(player.name)}
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex min-w-0 items-start gap-1">
-                    <h2 className="min-w-0 text-[17px] font-semibold leading-tight tracking-tight text-[var(--ink)]">
+                    <h2 className="font-display min-w-0 text-[19px] leading-tight text-[var(--ink)]">
                       {player.name ?? t("common.unnamedPlayer")}
                     </h2>
                     <Button
@@ -425,7 +425,7 @@ export function Inspector() {
           </div>
 
           <div
-            className="mt-3 rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-2"
+            className="mt-3 rounded-[16px] bg-[var(--surface-2)] px-2.5 py-2"
             data-testid="inspector-reputation"
           >
             <div className="flex items-center gap-1 text-[9px] font-semibold uppercase tracking-wider text-[var(--muted)]">
@@ -496,7 +496,7 @@ export function Inspector() {
             </div>
           )}
 
-          <div className="mt-3 flex items-center justify-between rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5">
+          <div className="mt-3 flex items-center justify-between rounded-[16px] bg-[var(--surface-2)] px-2 py-1.5">
             <span className="text-[10px] text-[var(--muted)]">{t("inspector.displayMode")}</span>
             <Switch
               checked={displayMode === "raw"}
@@ -566,7 +566,7 @@ export function Inspector() {
 
 function MiniStat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5">
+    <div className="rounded-[16px] bg-[var(--surface-2)] px-2 py-1.5">
       <div className="flex items-center gap-1 text-[9px] text-[var(--muted)]">
         {icon}
         {label}
@@ -588,7 +588,7 @@ function FootCard({ left, right }: { left: number; right: number }) {
       : t("inspector.footRightFooted");
   return (
     <div
-      className="mt-3 rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2.5 py-2"
+      className="mt-3 rounded-[16px] bg-[var(--surface-2)] px-2.5 py-2"
       title={t("inspector.footHint")}
     >
       <div className="flex items-center justify-between gap-2">
@@ -683,7 +683,7 @@ function AttributesPanel({
           <div
             role="group"
             aria-label={t("inspector.potentialToggleAria")}
-            className="flex rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-0.5"
+            className="flex rounded-[16px] bg-[var(--surface-2)] p-0.5"
           >
             <button
               type="button"
@@ -730,7 +730,7 @@ function AttributesPanel({
           )}
         </div>
       )}
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
+      <div className="rounded-[16px] bg-[var(--surface-2)]">
         <div className="border-b border-[var(--line)] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--muted)]">
           {t("inspector.radar")}
           {projectionAvailable && showPotential ? ` · ${t("inspector.attributeAtPa")}` : ""}
@@ -990,7 +990,7 @@ function GrowthPanel({
       )}
       {hasGrowth && (
         <>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-2">
             <div className="mb-1 flex items-center justify-between px-1 text-[9px] text-[var(--muted)]">
               <span>{t("inspector.growthTitle")}</span>
               <span className={caDelta >= 0 ? "text-[var(--success)]" : "text-[var(--danger)]"}>
@@ -1236,7 +1236,7 @@ function GrowthChartDialog({ points, onClose }: { points: SnapshotPoint[]; onClo
           </Button>
         </div>
         <div className="thin-scroll min-h-0 flex-1 overflow-auto p-5">
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
             <div className="mb-2 flex items-center gap-3 px-1 text-[10px] text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-0.5 w-4 bg-[var(--success)]" /> CA
@@ -1323,7 +1323,7 @@ function ContractPanel({ player, gameDate }: { player: Player; gameDate: string 
   );
   return (
     <div className="space-y-3 px-4 py-3">
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
         <div className="flex items-center justify-between">
           <div>
             <div className="text-[10px] uppercase tracking-wider text-[var(--muted)]">

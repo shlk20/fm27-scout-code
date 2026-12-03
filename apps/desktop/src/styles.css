@@ -1,39 +1,240 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+  --font-display: "Wise Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
   color-scheme: light;
+  /* Wise Surface & Canvas */
+  --canvas: #e8ebe6;
+  --canvas-soft: #e8ebe6;
+  --surface: #ffffff;
+  --surface-2: #e8ebe6;
+  --surface-3: #d8ddd5;
+
+  /* Wise Text & Ink */
+  --ink: #0e0f0c;
+  --ink-deep: #163300;
+  --body: #454745;
+  --muted: #656864;
+  --mute-raw: #868685;
+
+  /* Borders & Hairlines */
+  --line: #d2d7cf;
+  --line-strong: #868685;
+  --line-ink: #0e0f0c;
+
+  /* Wise Brand Accent (#9fe870) */
+  --primary: #9fe870;
+  --on-primary: #0e0f0c;
+  --primary-strong: #cdffad;
+  --primary-neutral: #c5edab;
+  --primary-pale: #e2f6d5;
+
+  /* Interactive & Selection Accent */
+  --accent: #2ead4b;
+  --accent-strong: #163300;
+  --accent-soft: #e2f6d5;
+  --accent-line: #9fe870;
+
+  /* Semantic Positive */
+  --success: #2ead4b;
+  --success-emphasis: #2ead4b;
+  --success-emphasis-hover: #054d28;
+  --success-soft: #e2f6d5;
+  --success-line: #2ead4b66;
+
+  /* Semantic Warning */
+  --gold: #8f5000;
+  --gold-raw: #ffd11a;
+  --gold-soft: #fff5cc;
+  --gold-line: #ffd11a99;
+  --gold-contrast: #0e0f0c;
+
+  /* Tertiary Cyan / Info */
+  --blue: #006c96;
+  --blue-raw: #38c8ff;
+  --blue-soft: #e3f7ff;
+  --blue-line: #38c8ff80;
+
+  /* Tertiary Orange */
+  --accent-orange: #ffc091;
+
+  /* Scrims & inverse surfaces */
+  --backdrop: rgb(14 15 12 / 0.4);
+  --inverse-surface: #0e0f0c;
+
+  /* Scouting PA Bands — Wise-harmonised */
+  --pa-180: #9fe870;
+  --pa-170: #c5edab;
+  --pa-160: #e2f6d5;
+  --pa-150: #e3f7ff;
+  --pa-low: #e8ebe6;
+  --pa-ink: #0e0f0c;
+  --pa-line: #0e0f0c26;
+
+  /* Semantic Negative */
+  --danger: #d03238;
+  --danger-deep: #a72027;
+  --danger-darkest: #a7000d;
+  --danger-bg: #320707;
+  --danger-soft: #fdebec;
+  --danger-line: #d0323855;
+
+  /* Selection & Elevation */
+  --selection: #c5edab;
+  --shadow: 0 1px 2px 0 #0e0f0c0d;
+  --shadow-pop: 0 0 0 1px #0e0f0c1a, 0 12px 32px -4px #0e0f0c1f;
+
+  /* Interactive roles */
+  --active: #9fe870;
+  --on-active: #0e0f0c;
+  --control: #9fe870;
+  --on-control: #0e0f0c;
+  --avatar: #9fe870;
+  --on-avatar: #0e0f0c;
+  --mark-bg: #9fe870;
+  --mark-ink: #0e0f0c;
+  --focus: #2ead4b;
+  --inverse-accent: #9fe870;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0e0f0c;
+  --canvas-soft: #141712;
+  --surface: #161914;
+  --surface-2: #1f241c;
+  --surface-3: #2a3026;
+
+  --ink: #f3f6f1;
+  --ink-deep: #9fe870;
+  --body: #c3c8c0;
+  --muted: #8f968c;
+  --mute-raw: #868685;
+
+  --line: #2b3127;
+  --line-strong: #454d40;
+  --line-ink: #9fe870;
+
+  --primary: #9fe870;
+  --on-primary: #0e0f0c;
+  --primary-strong: #cdffad;
+  --primary-neutral: #c5edab;
+  --primary-pale: #1e3311;
+
+  --accent: #9fe870;
+  --accent-strong: #cdffad;
+  --accent-soft: #9fe87024;
+  --accent-line: #9fe87066;
+
+  --success: #46c964;
+  --success-emphasis: #2ead4b;
+  --success-emphasis-hover: #3bc45b;
+  --success-soft: #2ead4b26;
+  --success-line: #2ead4b66;
+
+  --gold: #ffd11a;
+  --gold-raw: #ffd11a;
+  --gold-soft: #ffd11a24;
+  --gold-line: #ffd11a66;
+  --gold-contrast: #0e0f0c;
+
+  --blue: #38c8ff;
+  --blue-raw: #38c8ff;
+  --blue-soft: #38c8ff22;
+  --blue-line: #38c8ff66;
+
+  --backdrop: rgb(0 0 0 / 0.6);
+  --inverse-surface: var(--surface-2);
+
+  --pa-180: #9fe870;
+  --pa-170: #c5edab;
+  --pa-160: #e2f6d5;
+  --pa-150: #b8ecff;
+  --pa-low: #2a3026;
+  --pa-ink: #0e0f0c;
+  --pa-line: #ffffff26;
+
+  --danger: #f25f65;
+  --danger-deep: #d03238;
+  --danger-darkest: #ff8a8e;
+  --danger-bg: #320707;
+  --danger-soft: #d0323829;
+  --danger-line: #d0323873;
+
+  --selection: #9fe87040;
+  --shadow: 0 1px 2px 0 #00000066;
+  --shadow-pop: 0 0 0 1px #2b3127, 0 14px 36px -4px #00000099;
+
+  /* Interactive roles */
+  --active: #9fe870;
+  --on-active: #0e0f0c;
+  --control: #9fe870;
+  --on-control: #0e0f0c;
+  --avatar: #9fe870;
+  --on-avatar: #0e0f0c;
+  --mark-bg: #9fe870;
+  --mark-ink: #0e0f0c;
+  --focus: #9fe870;
+  --inverse-accent: #9fe870;
+}
+
+/* Classic palette — original FM27 Scout colours, independent of light/dark. */
+:root[data-palette="classic"] {
+  color-scheme: light;
   --canvas: #f6f8fa;
+  --canvas-soft: #f6f8fa;
   --surface: #ffffff;
   --surface-2: #f6f8fa;
   --surface-3: #eaeef2;
   --ink: #1f2328;
+  --ink-deep: #0550ae;
+  --body: #59636e;
   --muted: #59636e;
+  --mute-raw: #6e7781;
   --line: #d1d9e0;
   --line-strong: #afb8c1;
+  --line-ink: #1f2328;
+
+  --primary: #1f883d;
+  --on-primary: #ffffff;
+  --primary-strong: #1a7f37;
+  --primary-neutral: #4ac26b;
+  --primary-pale: #dafbe1;
+
   --accent: #0969da;
   --accent-strong: #0550ae;
   --accent-soft: #ddf4ff;
   --accent-line: #54aeff66;
-  --primary: var(--success-emphasis);
-  --primary-strong: var(--success-emphasis-hover);
+
   --success: #1a7f37;
   --success-emphasis: #1f883d;
   --success-emphasis-hover: #1a7f37;
   --success-soft: #dafbe1;
   --success-line: #4ac26b66;
+
   --gold: #9a6700;
+  --gold-raw: #9a6700;
   --gold-soft: #fff8c5;
   --gold-line: #d4a72c66;
   --gold-contrast: #ffffff;
+
   --blue: #0969da;
+  --blue-raw: #0969da;
   --blue-soft: #ddf4ff;
   --blue-line: #54aeff66;
+
+  --accent-orange: #bc4c00;
+
+  --backdrop: rgb(0 0 0 / 0.35);
+  --inverse-surface: #24292f;
+
   --pa-180: #fffbd2;
   --pa-170: #fee9c1;
   --pa-160: #f0f5d3;
@@ -41,45 +242,104 @@
   --pa-low: #e2e1ff;
   --pa-ink: #1f2328;
   --pa-line: #1f232826;
+
   --danger: #d1242f;
+  --danger-deep: #a40e26;
+  --danger-darkest: #cf222e;
+  --danger-bg: #cf222e;
   --danger-soft: #ffebe9;
   --danger-line: #ff818266;
+
+  --active: #0969da;
+  --on-active: #ffffff;
+  --control: #0969da;
+  --on-control: #ffffff;
+  --avatar: #eaeef2;
+  --on-avatar: #59636e;
+  --mark-bg: #ddf4ff;
+  --mark-ink: #0550ae;
+  --focus: #0969da;
+  --inverse-accent: #4493f8;
+
   --selection: #b6e3ff;
   --shadow: 0 1px 1px 0 #25292e1a, 0 3px 6px 0 #25292e1f;
   --shadow-pop: 0 0 0 1px #d1d9e040, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
 }
 
-.dark {
+:root[data-palette="classic"].dark {
   color-scheme: dark;
   --canvas: #010409;
+  --canvas-soft: #010409;
   --surface: #0d1117;
   --surface-2: #151b23;
   --surface-3: #212830;
   --ink: #f0f6fc;
+  --ink-deep: #4493f8;
+  --body: #9198a1;
   --muted: #9198a1;
+  --mute-raw: #6e7781;
   --line: #3d444d;
   --line-strong: #656c76;
+  --line-ink: #f0f6fc;
+
+  --primary: #238636;
+  --on-primary: #ffffff;
+  --primary-strong: #2ea043;
+  --primary-neutral: #2ea043;
+  --primary-pale: #2ea04326;
+
   --accent: #1f6feb;
   --accent-strong: #4493f8;
   --accent-soft: #388bfd1a;
   --accent-line: #388bfd66;
-  --primary: var(--success-emphasis);
-  --primary-strong: var(--success-emphasis-hover);
+
   --success: #3fb950;
   --success-emphasis: #238636;
   --success-emphasis-hover: #2ea043;
   --success-soft: #2ea04326;
   --success-line: #2ea04366;
+
   --gold: #d29922;
+  --gold-raw: #d29922;
   --gold-soft: #bb800926;
   --gold-line: #bb800966;
   --gold-contrast: #0d1117;
+
   --blue: #4493f8;
+  --blue-raw: #4493f8;
   --blue-soft: #388bfd1a;
   --blue-line: #388bfd66;
+
+  --accent-orange: #f0883e;
+  --backdrop: rgb(0 0 0 / 0.55);
+  --inverse-surface: var(--surface-2);
+
+  --pa-180: #fffbd2;
+  --pa-170: #fee9c1;
+  --pa-160: #f0f5d3;
+  --pa-150: #e4f2f9;
+  --pa-low: #e2e1ff;
+  --pa-ink: #1f2328;
+  --pa-line: #1f232826;
+
   --danger: #f85149;
+  --danger-deep: #da3633;
+  --danger-darkest: #ff7b72;
+  --danger-bg: #da3633;
   --danger-soft: #f851491a;
   --danger-line: #f8514966;
+
+  --active: #1f6feb;
+  --on-active: #ffffff;
+  --control: #1f6feb;
+  --on-control: #ffffff;
+  --avatar: #212830;
+  --on-avatar: #9198a1;
+  --mark-bg: #388bfd1a;
+  --mark-ink: #4493f8;
+  --focus: #1f6feb;
+  --inverse-accent: #4493f8;
+
   --selection: #388bfd40;
   --shadow: 0 1px 1px 0 #01040966, 0 3px 6px 0 #010409cc;
   --shadow-pop: 0 0 0 1px #3d444d, 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;
@@ -100,6 +360,7 @@ body {
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "calt" 1;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -107,6 +368,19 @@ body {
   /* Match native desktop apps: chrome and labels are not selectable text. */
   -webkit-user-select: none;
   user-select: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* Classic keeps the original system-sans headings instead of the Wise display face. */
+:root[data-palette="classic"] .font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 input,
@@ -164,8 +438,19 @@ button {
 
 .card {
   background: var(--surface);
+  border-radius: 24px;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+}
+
+.card-sage {
+  background: var(--surface-2);
+  border-radius: 24px;
+}
+
+.card-dark {
+  background: var(--inverse-surface);
+  color: var(--inverse-accent);
+  border-radius: 24px;
 }
 
 .hairline {
@@ -173,7 +458,7 @@ button {
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -181,11 +466,12 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border-radius: 999px;
+  border-radius: 9999px;
   border: 1px solid var(--line);
   background: var(--surface-2);
-  padding: 0.15rem 0.55rem;
+  padding: 0.15rem 0.6rem;
   font-size: 11px;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--muted);
   white-space: nowrap;
@@ -193,16 +479,16 @@ button {
 
 .kbd {
   display: inline-flex;
-  min-width: 1.35rem;
+  min-width: 1.4rem;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--line);
-  border-bottom-color: var(--line-strong);
-  border-radius: 5px;
+  border-radius: 8px;
   background: var(--surface-2);
-  padding: 0 0.3rem;
+  padding: 0.05rem 0.35rem;
   font-family: var(--font-mono);
   font-size: 10px;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -212,6 +498,7 @@ button {
 }
 
 .table-row {
+  background: var(--surface);
   transition: background-color 120ms ease;
 }
 .table-row:hover {

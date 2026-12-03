@@ -45,7 +45,7 @@ export function Onboarding() {
 
   return (
     <div
-      className="app-bg flex h-full min-w-0 flex-1 items-center justify-center overflow-auto px-8 py-10"
+      className="app-bg flex h-full min-w-0 flex-1 items-center justify-center overflow-auto px-8 py-12"
       onDragOver={(event) => {
         event.preventDefault();
         setDragging(true);
@@ -61,95 +61,105 @@ export function Onboarding() {
         }
       }}
     >
-      <div className="w-full max-w-[860px]">
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-sm">
-            <Sparkles size={22} />
-          </div>
+      <div className="w-full max-w-[1040px]">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <h1 className="text-[26px] font-semibold tracking-tight text-[var(--ink)]">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mark-bg)] text-[var(--mark-ink)]">
+                <Sparkles size={18} />
+              </div>
+              <Badge tone="accent">
+                <ShieldCheck size={10} /> {t("onboarding.readOnly")}
+              </Badge>
+              <Badge tone="default">
+                <WifiOff size={10} /> {t("onboarding.offline")}
+              </Badge>
+              <Badge tone="default">
+                <LockKeyhole size={10} /> {t("onboarding.localCache")}
+              </Badge>
+            </div>
+
+            <h1 className="font-display mt-5 text-[52px] leading-[0.88] tracking-tight text-[var(--ink)] xl:text-[64px]">
               FM27 Scout
             </h1>
-            <p className="text-xs text-[var(--muted)]">{t("onboarding.subtitle")}</p>
-          </div>
-          <div className="ml-auto flex items-center gap-1.5">
-            <Badge tone="accent">
-              <ShieldCheck size={10} /> {t("onboarding.readOnly")}
-            </Badge>
-            <Badge tone="outline">
-              <WifiOff size={10} /> {t("onboarding.offline")}
-            </Badge>
-            <Badge tone="outline">
-              <LockKeyhole size={10} /> {t("onboarding.localCache")}
-            </Badge>
-          </div>
-        </div>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--body)]">
+              {t("onboarding.subtitle")}
+            </p>
 
-        <div
-          className={`mt-8 rounded-3xl border-2 border-dashed bg-[var(--surface)]/80 p-8 text-center shadow-[var(--shadow)] transition-colors ${
-            dragging
-              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
-              : "border-[var(--line-strong)]"
-          }`}
-        >
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl border border-[var(--line)] bg-[var(--surface-2)] text-[var(--accent)]">
-            <Upload size={28} />
+            <div className="mt-6 grid grid-cols-3 gap-2.5">
+              <div className="rounded-[24px] bg-[var(--surface)] p-4">
+                <HardDrive size={16} className="text-[var(--ink)]" />
+                <div className="mt-2 text-xs font-semibold text-[var(--ink)]">
+                  {t("onboarding.autoDetect")}
+                </div>
+              </div>
+              <div className="rounded-[24px] bg-[var(--accent-soft)] p-4">
+                <Eye size={16} className="text-[var(--accent-strong)]" />
+                <div className="mt-2 text-xs font-semibold text-[var(--accent-strong)]">
+                  {t("onboarding.hiddenAlwaysOn")}
+                </div>
+              </div>
+              <div className="card-dark p-4">
+                <WifiOff size={16} />
+                <div className="mt-2 text-xs font-semibold">
+                  {t("onboarding.fullyOffline")}
+                </div>
+              </div>
+            </div>
           </div>
-          <h2 className="mt-4 text-lg font-semibold tracking-tight text-[var(--ink)]">
-            {dragging ? t("onboarding.dropToOpen") : t("onboarding.openSave")}
-          </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[var(--muted)]">
-            {t("onboarding.description")}
-          </p>
-          <div className="mt-5 flex items-center justify-center gap-2">
-            <Button variant="primary" size="lg" onClick={() => void chooseAndOpen()} disabled={parsing}>
-              <FolderOpen size={16} />
-              {t("onboarding.choose")}
-            </Button>
-            {saves[0] && (
-              <Button variant="secondary" size="lg" onClick={() => void openPath(saves[0].path)} disabled={parsing}>
-                <Database size={15} />
-                {t("onboarding.openLast")}
+
+          <div
+            className={`rounded-[24px] border bg-[var(--surface)] p-8 text-center transition-colors ${
+              dragging
+                ? "border-2 border-[var(--active)] bg-[var(--accent-soft)]"
+                : "border-[var(--ink)]"
+            }`}
+          >
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--mark-bg)] text-[var(--mark-ink)]">
+              <Upload size={26} />
+            </div>
+            <h2 className="font-display mt-5 text-[24px] leading-tight tracking-tight text-[var(--ink)]">
+              {dragging ? t("onboarding.dropToOpen") : t("onboarding.openSave")}
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[var(--body)]">
+              {t("onboarding.description")}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              <Button variant="primary" size="lg" onClick={() => void chooseAndOpen()} disabled={parsing}>
+                <FolderOpen size={16} />
+                {t("onboarding.choose")}
               </Button>
-            )}
-          </div>
-          <div className="mt-4 flex items-center justify-center gap-4 text-[10px] text-[var(--muted)]">
-            <span className="inline-flex items-center gap-1">
-              <HardDrive size={11} />
-              {t("onboarding.autoDetect")}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Eye size={11} />
-              {t("onboarding.hiddenAlwaysOn")}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <WifiOff size={11} />
-              {t("onboarding.fullyOffline")}
-            </span>
+              {saves[0] && (
+                <Button variant="secondary" size="lg" onClick={() => void openPath(saves[0].path)} disabled={parsing}>
+                  <Database size={15} />
+                  {t("onboarding.openLast")}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 
         {saves.length > 0 && (
-          <div className="mt-6">
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          <div className="mt-8">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                 {t("onboarding.recentSaves")}
               </h3>
-              <span className="text-[10px] text-[var(--muted)]">{t("onboarding.cachedHint")}</span>
+              <span className="text-[11px] text-[var(--muted)]">{t("onboarding.cachedHint")}</span>
             </div>
-            <div className="grid gap-2">
+            <div className="grid gap-2.5 md:grid-cols-2">
               {saves.slice(0, 4).map((save) => (
                 <button
                   key={save.id}
                   type="button"
                   onClick={() => void openPath(save.path)}
-                  className="group flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-left shadow-sm transition-colors hover:border-[var(--accent-line)] hover:bg-[var(--surface-2)]"
+                  className="group flex items-center gap-3.5 rounded-[24px] border border-transparent bg-[var(--surface)] px-4 py-3.5 text-left transition-colors hover:border-[var(--ink)]"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface-2)] text-[var(--accent)]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)] transition-colors group-hover:bg-[var(--active)] group-hover:text-[var(--on-active)]">
                     <Database size={16} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12px] font-semibold text-[var(--ink)]">
+                    <div className="truncate text-[13px] font-semibold text-[var(--ink)]">
                       {save.file_name}
                     </div>
                     <div className="mt-0.5 flex items-center gap-2 text-[10px] text-[var(--muted)]">
@@ -164,9 +174,9 @@ export function Onboarding() {
                       </span>
                     </div>
                   </div>
-                  <div className="text-right text-[9px] text-[var(--muted)]">
+                  <div className="text-right text-[10px] text-[var(--muted)]">
                     <div>{relativeTime(save.parsed_at, locale)}</div>
-                    <div className="mt-0.5 font-mono">
+                    <div className="mt-0.5 font-mono font-semibold text-[var(--ink)]">
                       {t("common.clubsCount", {
                         count: formatNumber(save.clubs, locale),
                       })}
@@ -178,7 +188,7 @@ export function Onboarding() {
           </div>
         )}
 
-        <p className="mt-6 text-center text-[10px] leading-relaxed text-[var(--muted)]">
+        <p className="mt-8 text-center text-[11px] leading-relaxed text-[var(--muted)]">
           {t("onboarding.disclaimer")}
         </p>
       </div>

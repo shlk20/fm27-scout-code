@@ -64,8 +64,8 @@ export function ClubTable() {
   };
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--canvas)]">
-      <div className="flex h-10 shrink-0 items-center justify-between gap-3 border-b border-[var(--line)] px-3">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--surface)]">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--line)] px-4">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-semibold text-[var(--ink)]">
             {page.isFetching ? (
@@ -161,7 +161,7 @@ export function ClubTable() {
                   >
                     <td className="px-2 py-1.5">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)] text-[9px] font-bold text-[var(--muted)]">
+                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[9px] font-bold text-[var(--accent-strong)]">
                           {initials(club.name)}
                         </div>
                         <div className="min-w-0">
@@ -236,7 +236,7 @@ export function ClubTable() {
         )}
       </div>
 
-      <div className="flex h-9 shrink-0 items-center justify-between border-t border-[var(--line)] bg-[var(--surface)] px-3">
+      <div className="flex h-10 shrink-0 items-center justify-between border-t border-[var(--line)] bg-[var(--surface)] px-4">
         <div className="flex items-center gap-2 text-[10px] text-[var(--muted)]">
           <Shield size={11} />
           <span>
@@ -266,7 +266,7 @@ export function ClubTable() {
           >
             <ChevronLeft size={13} />
           </Button>
-          <span className="min-w-16 text-center font-mono text-[10px] text-[var(--muted)]">
+          <span className="min-w-16 rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-center font-mono text-[10px] font-semibold text-[var(--ink)]">
             {currentPage + 1} / {pages}
           </span>
           <Button

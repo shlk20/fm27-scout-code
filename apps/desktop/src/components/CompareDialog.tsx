@@ -104,7 +104,7 @@ export function CompareDialog() {
           {players.map((player) => (
             <div
               key={player.uid}
-              className="relative rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5"
+              className="relative rounded-[16px] bg-[var(--surface-2)] p-2.5"
             >
               <button
                 type="button"

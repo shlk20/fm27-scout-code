@@ -44,10 +44,10 @@ export function ParseOverlay() {
   const activeIndex = STAGE_ORDER.indexOf(activeStage);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/30 backdrop-blur-[3px] dark:bg-black/50">
-      <div className="w-[420px] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[var(--shadow-pop)]">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[var(--backdrop)] backdrop-blur-[3px]">
+      <div className="w-[440px] rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-pop)]">
         <div className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mark-bg)] text-[var(--mark-ink)]">
             <ScanSearch size={20} />
             <Loader2 size={12} className="absolute -right-1 -top-1 animate-spin text-[var(--gold)]" />
           </div>
@@ -63,7 +63,7 @@ export function ParseOverlay() {
 
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--surface-3)]">
           <div
-            className={`h-full rounded-full bg-[var(--accent)] transition-all duration-300 ${
+            className={`h-full rounded-full bg-[var(--control)] transition-all duration-300 ${
               percent == null ? "w-1/3 animate-pulse" : ""
             }`}
             style={percent == null ? undefined : { width: `${Math.max(3, percent)}%` }}
@@ -79,11 +79,11 @@ export function ParseOverlay() {
           {STAGE_ORDER.map((stage, index) => (
             <span
               key={stage}
-              className={`rounded-full border px-2 py-0.5 text-[9px] ${
+              className={`rounded-full border px-2 py-0.5 text-[9px] font-medium ${
                 stage === activeStage
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  ? "border-transparent bg-[var(--control)] text-[var(--on-control)]"
                   : index < activeIndex
-                    ? "border-[var(--success-line)] bg-[var(--success-soft)] text-[var(--success)]"
+                    ? "border-transparent bg-[var(--success-soft)] text-[var(--success)]"
                     : "border-[var(--line)] text-[var(--muted)]"
               }`}
             >

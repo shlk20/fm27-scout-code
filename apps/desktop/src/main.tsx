@@ -3,7 +3,16 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import { installPerfDiagnostics } from "./lib/perf";
+import { loadPalette } from "./store/app";
 import "./styles.css";
+
+// Apply the saved palette (and the system appearance) before the first render,
+// so Classic never flashes Wise colours during launch.
+document.documentElement.dataset.palette = loadPalette();
+if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  document.documentElement.classList.add("dark");
+  document.documentElement.style.colorScheme = "dark";
+}
 
 installPerfDiagnostics();
 

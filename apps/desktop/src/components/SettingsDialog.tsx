@@ -53,6 +53,8 @@ export function SettingsDialog() {
   const setDisplayMode = useAppStore((state) => state.setDisplayMode);
   const theme = useAppStore((state) => state.theme);
   const setTheme = useAppStore((state) => state.setTheme);
+  const palette = useAppStore((state) => state.palette);
+  const setPalette = useAppStore((state) => state.setPalette);
   const language = useAppStore((state) => state.language);
   const setLanguage = useAppStore((state) => state.setLanguage);
   const currency = useAppStore((state) => state.currency);
@@ -206,7 +208,7 @@ export function SettingsDialog() {
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("settings.language")}
           </h3>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-start gap-2">
                 <Languages size={14} className="mt-0.5 text-[var(--accent)]" />
@@ -235,7 +237,7 @@ export function SettingsDialog() {
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("settings.currency")}
           </h3>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
             <div className="flex items-start justify-between gap-4">
               <div className="flex max-w-sm items-start gap-2">
                 <Coins size={14} className="mt-0.5 shrink-0 text-[var(--accent)]" />
@@ -295,10 +297,10 @@ export function SettingsDialog() {
                     key={value as string}
                     type="button"
                     onClick={() => setTheme(value as Theme)}
-                    className={`flex flex-1 items-center justify-center gap-1 rounded-[7px] border px-2 py-1.5 text-[10px] transition-colors ${
+                    className={`flex flex-1 items-center justify-center gap-1 rounded-full px-2 py-1.5 text-[10px] font-semibold transition-colors ${
                       theme === value
-                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]"
-                        : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--line-strong)]"
+                        ? "bg-[var(--active)] text-[var(--on-active)]"
+                        : "bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
                     {icon}
@@ -321,6 +323,72 @@ export function SettingsDialog() {
         </section>
 
         <section className="space-y-2">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+            {t("settings.palette")}
+          </h3>
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
+            <p className="text-[10px] leading-relaxed text-[var(--muted)]">
+              {t("settings.paletteDescription")}
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              {(
+                [
+                  [
+                    "classic",
+                    t("settings.paletteClassic"),
+                    t("settings.paletteClassicHint"),
+                    ["#1f883d", "#0969da", "#f6f8fa"],
+                  ],
+                  [
+                    "wise",
+                    t("settings.paletteWise"),
+                    t("settings.paletteWiseHint"),
+                    ["#9fe870", "#e8ebe6", "#0e0f0c"],
+                  ],
+                ] as const
+              ).map(([value, label, hint, swatches]) => {
+                const active = palette === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setPalette(value)}
+                    className={`flex items-center gap-3 rounded-[12px] border px-3 py-2.5 text-left transition-colors ${
+                      active
+                        ? "border-[var(--active)] bg-[var(--surface)]"
+                        : "border-transparent bg-[var(--surface)] hover:border-[var(--line-strong)]"
+                    }`}
+                  >
+                    <span className="flex shrink-0 -space-x-1.5">
+                      {swatches.map((color) => (
+                        <span
+                          key={color}
+                          data-palette-swatch={value}
+                          className="h-5 w-5 rounded-full ring-1 ring-black/10 dark:ring-white/15"
+                          style={{ background: color }}
+                        />
+                      ))}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-semibold text-[var(--ink)]">
+                        {label}
+                      </span>
+                      <span className="block truncate text-[9px] text-[var(--muted)]">
+                        {hint}
+                      </span>
+                    </span>
+                    {active && (
+                      <CheckCircle2 size={14} className="shrink-0 text-[var(--accent-strong)]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="space-y-2">
           <div className="flex items-center justify-between">
             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               {t("settings.localCache")}
@@ -329,7 +397,7 @@ export function SettingsDialog() {
               {info?.data_dir ?? ""}
             </span>
           </div>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-start gap-2">
                 <Database size={14} className="mt-0.5 shrink-0 text-[var(--accent)]" />
@@ -371,7 +439,7 @@ export function SettingsDialog() {
               </Button>
             </div>
           </div>
-          <div className="divide-y divide-[var(--line)] overflow-hidden rounded-xl border border-[var(--line)]">
+          <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[16px] border border-[var(--line)]">
             {saves.length === 0 && (
               <div className="px-3 py-6 text-center text-[11px] text-[var(--muted)]">
                 {t("settings.noSaves")}
@@ -424,7 +492,7 @@ export function SettingsDialog() {
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("settings.nameTables")}
           </h3>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3 text-[10px] leading-relaxed text-[var(--muted)]">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3 text-[10px] leading-relaxed text-[var(--muted)]">
             <div className="flex items-center justify-between">
               <span>{t("settings.nationNames")}</span>
               <span className="font-mono text-[var(--ink)]">
@@ -445,7 +513,7 @@ export function SettingsDialog() {
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("settings.updates")}
           </h3>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3 text-[10px] text-[var(--muted)]">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3 text-[10px] text-[var(--muted)]">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <div className="text-[11px] font-semibold text-[var(--ink)]">
@@ -567,7 +635,7 @@ export function SettingsDialog() {
           <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {t("settings.about")}
           </h3>
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3 text-[10px] leading-relaxed text-[var(--muted)]">
+          <div className="rounded-[16px] bg-[var(--surface-2)] p-3 text-[10px] leading-relaxed text-[var(--muted)]">
             <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--ink)]">
               <Info size={13} />
               FM27 Scout {info?.version ?? __APP_VERSION__}

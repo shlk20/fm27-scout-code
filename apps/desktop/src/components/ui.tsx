@@ -21,27 +21,27 @@ export const Button = forwardRef<
 >(function Button({ className, variant = "secondary", size = "md", ...props }, ref) {
   const styles: Record<ButtonVariant, string> = {
     primary:
-      "bg-[var(--primary)] text-white border-[var(--primary)] hover:bg-[var(--primary-strong)] shadow-sm",
+      "bg-[var(--primary)] text-[var(--on-primary)] border-transparent hover:bg-[var(--primary-strong)]",
     secondary:
-      "bg-[var(--surface)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--surface-2)] shadow-sm",
+      "bg-[var(--surface-2)] text-[var(--ink)] border-transparent hover:bg-[var(--surface-3)]",
     ghost:
       "bg-transparent text-[var(--muted)] border-transparent hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
     danger:
       "bg-[var(--danger-soft)] text-[var(--danger)] border-[var(--danger-line)] hover:border-[var(--danger)]",
     gold:
-      "bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold-line)] hover:bg-[var(--gold)] hover:text-[var(--gold-contrast)]",
+      "bg-[var(--gold-soft)] text-[var(--gold)] border-[var(--gold-line)] hover:bg-[var(--gold-raw)] hover:text-[var(--gold-contrast)]",
   };
   const sizes: Record<ButtonSize, string> = {
-    sm: "h-7 px-2.5 text-[11px] gap-1.5",
-    md: "h-8 px-3 text-xs gap-2",
-    lg: "h-10 px-4 text-sm gap-2",
+    sm: "h-7 px-3 text-[11px] gap-1.5",
+    md: "h-8 px-4 text-xs gap-2",
+    lg: "h-11 px-6 text-sm gap-2",
     icon: "h-8 w-8 p-0",
   };
   return (
     <button
       ref={ref}
       className={cn(
-        "focus-ring inline-flex shrink-0 items-center justify-center rounded-[7px] border font-medium transition-colors disabled:pointer-events-none disabled:opacity-45",
+        "focus-ring inline-flex shrink-0 items-center justify-center rounded-full border font-semibold transition-colors disabled:pointer-events-none disabled:opacity-45",
         styles[variant],
         sizes[size],
         className,
@@ -57,7 +57,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
       <input
         ref={ref}
         className={cn(
-          "focus-ring h-8 w-full rounded-[7px] border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)]/70 transition-colors hover:border-[var(--line-strong)] focus:border-[var(--accent)]",
+          "focus-ring h-8 w-full rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-xs text-[var(--ink)] placeholder:text-[var(--muted)]/80 transition-colors hover:border-[var(--ink)] focus:border-[var(--ink)]",
           className,
         )}
         {...props}
@@ -74,7 +74,7 @@ export const Select = forwardRef<
     <select
       ref={ref}
       className={cn(
-        "focus-ring h-8 w-full appearance-none rounded-[7px] border border-[var(--line)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] focus:border-[var(--accent)]",
+        "focus-ring h-8 w-full appearance-none rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 text-xs text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus:border-[var(--ink)]",
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ export function Label({
   return (
     <label
       htmlFor={htmlFor}
-      className={cn("text-[11px] font-medium tracking-wide text-[var(--muted)]", className)}
+      className={cn("text-[11px] font-semibold tracking-wide text-[var(--ink)]", className)}
     >
       {children}
     </label>
@@ -114,15 +114,15 @@ export function CheckboxBox({
     <span
       aria-hidden="true"
       className={cn(
-        "flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors",
+        "flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] border transition-colors",
         checked
-          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+          ? "border-[var(--control)] bg-[var(--control)] text-[var(--on-control)]"
           : "border-[var(--line-strong)] bg-[var(--surface)]",
         className,
       )}
     >
       {checked && (
-        <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5">
           <path d="M2.5 6.2 4.8 8.5 9.5 3.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
@@ -186,14 +186,16 @@ export function Switch({
       className={cn(
         "focus-ring relative h-[22px] w-[38px] shrink-0 rounded-full border transition-colors disabled:opacity-50",
         checked
-          ? "border-[var(--accent)] bg-[var(--accent)]"
+          ? "border-[var(--control)] bg-[var(--control)]"
           : "border-[var(--line-strong)] bg-[var(--surface-3)]",
       )}
     >
       <span
         className={cn(
-          "absolute left-[1px] top-[2px] h-4 w-4 rounded-full bg-white shadow-sm transition-transform",
-          checked ? "translate-x-[18px]" : "translate-x-0",
+          "absolute left-[1px] top-[2px] h-4 w-4 rounded-full shadow-sm transition-transform",
+          checked
+            ? "translate-x-[18px] bg-[var(--on-control)]"
+            : "translate-x-0 bg-[var(--surface)]",
         )}
       />
     </button>
@@ -212,18 +214,18 @@ export function Badge({
   title?: string;
 }) {
   const tones = {
-    default: "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)]",
-    accent: "border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent-strong)]",
+    default: "border-transparent bg-[var(--surface-2)] text-[var(--ink)]",
+    accent: "border-transparent bg-[var(--accent-soft)] text-[var(--accent-strong)]",
     gold: "border-[var(--gold-line)] bg-[var(--gold-soft)] text-[var(--gold)]",
     blue: "border-[var(--blue-line)] bg-[var(--blue-soft)] text-[var(--blue)]",
-    danger: "border-[var(--danger-line)] bg-[var(--danger-soft)] text-[var(--danger)]",
-    outline: "border-[var(--line)] bg-transparent text-[var(--muted)]",
+    danger: "border-transparent bg-[var(--danger-bg)] text-[#ffffff]",
+    outline: "border-[var(--line-strong)] bg-transparent text-[var(--muted)]",
   };
   return (
     <span
       title={title}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-tight",
+        "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold leading-tight",
         tones[tone],
         className,
       )}
@@ -265,20 +267,20 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
       <button
         aria-label={t("common.close")}
-        className="absolute inset-0 cursor-default bg-black/35 backdrop-blur-[2px] dark:bg-black/55"
+        className="absolute inset-0 cursor-default bg-[var(--backdrop)] backdrop-blur-[2px]"
         onClick={onClose}
       />
       <div
         role="dialog"
         aria-modal="true"
         className={cn(
-          "relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]",
+          "relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]",
           width,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-6 py-4">
           <div>
-            <div className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">{title}</div>
+            <div className="font-display text-[17px] leading-snug tracking-tight text-[var(--ink)]">{title}</div>
             {description && <div className="mt-0.5 text-xs text-[var(--muted)]">{description}</div>}
           </div>
           <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("common.close")}>
@@ -287,7 +289,7 @@ export function Modal({
         </div>
         <div className="thin-scroll min-h-0 flex-1 overflow-auto">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-5 py-3">
+          <div className="flex items-center justify-end gap-2 border-t border-[var(--line)] bg-[var(--surface-2)] px-6 py-3.5">
             {footer}
           </div>
         )}
@@ -310,7 +312,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)]">
+      <div className="flex h-12 w-12 items-center justify-center rounded-[24px] bg-[var(--surface-2)] text-[var(--ink)]">
         {icon}
       </div>
       <div>

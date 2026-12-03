@@ -158,7 +158,7 @@ export function TransferDialog() {
             <span>{t("transfer.riskWarning")}</span>
           </div>
 
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5">
+          <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2.5">
             <div className="text-[12px] font-semibold text-[var(--ink)]">
               {player.name ?? t("common.unnamedPlayer")}
             </div>
@@ -174,7 +174,7 @@ export function TransferDialog() {
           </div>
 
           {(pendingEdit || pendingTransfer || pendingRelease) && (
-            <div className="space-y-1 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+            <div className="space-y-1 rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
               {pendingEdit && <div>{t("transfer.pendingNote")}</div>}
               {pendingTransfer && (
                 <div>
@@ -227,9 +227,9 @@ export function TransferDialog() {
                       type="button"
                       onClick={() => void chooseDestination(club)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-lg border px-2.5 py-2 text-left transition-colors",
+                        "flex w-full items-center justify-between gap-3 rounded-[12px] border px-3 py-2 text-left transition-colors",
                         selected
-                          ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                          ? "border-[var(--active)] bg-[var(--accent-soft)]"
                           : "border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-2)]",
                       )}
                     >
@@ -280,7 +280,7 @@ export function TransferDialog() {
                 <div className="mt-1 opacity-80">{t("transfer.guardHint")}</div>
               </div>
             ) : plan ? (
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5">
+              <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2.5">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="min-w-0">
                     <div className="text-[9px] uppercase tracking-wide text-[var(--muted)]">

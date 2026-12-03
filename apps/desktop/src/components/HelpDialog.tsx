@@ -38,7 +38,7 @@ export function HelpDialog() {
       }
     >
       <div className="grid gap-4 p-5 md:grid-cols-2">
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <section className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <h3 className="flex items-center gap-2 text-[12px] font-semibold text-[var(--ink)]">
             <ShieldCheck size={14} className="text-[var(--accent)]" />
             {t("help.privacyTitle")}
@@ -59,7 +59,7 @@ export function HelpDialog() {
           </ul>
         </section>
 
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <section className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <h3 className="flex items-center gap-2 text-[12px] font-semibold text-[var(--ink)]">
             <Eye size={14} className="text-[var(--gold)]" />
             {t("help.hiddenTitle")}
@@ -72,7 +72,7 @@ export function HelpDialog() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <section className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <h3 className="flex items-center gap-2 text-[12px] font-semibold text-[var(--ink)]">
             <Command size={14} />
             {t("help.shortcuts")}
@@ -87,7 +87,7 @@ export function HelpDialog() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+        <section className="rounded-[16px] bg-[var(--surface-2)] p-3">
           <h3 className="flex items-center gap-2 text-[12px] font-semibold text-[var(--ink)]">
             <Info size={14} className="text-[var(--blue)]" />
             {t("help.parserTitle")}

@@ -126,7 +126,7 @@ export function PlayerTable() {
         size: 224,
         cell: ({ row }) => (
           <div className="flex min-w-0 items-center gap-2">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-2)] text-[9px] font-bold text-[var(--muted)]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[9px] font-bold text-[var(--accent-strong)]">
               {initials(row.original.name)}
             </div>
             <div className="min-w-0 flex-1">
@@ -455,8 +455,8 @@ export function PlayerTable() {
   };
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--canvas)]">
-      <div className="flex h-10 shrink-0 items-center justify-between gap-3 border-b border-[var(--line)] px-3">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--surface)]">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[var(--line)] px-4">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-semibold text-[var(--ink)]">
             {page.isFetching ? (
@@ -477,15 +477,15 @@ export function PlayerTable() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-6 px-1.5 text-[10px]"
+              className="h-6 px-2 text-[10px]"
               onClick={() => setColumnsOpen((value) => !value)}
             >
               <Columns3 size={12} />
               {t("table.columns")}
             </Button>
             {columnsOpen && (
-              <div className="absolute right-0 top-7 z-30 w-44 rounded-[9px] border border-[var(--line)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-pop)]">
-                <div className="mb-1.5 grid grid-cols-2 gap-1 border-b border-[var(--line)] pb-1.5">
+              <div className="absolute right-0 top-7 z-30 w-48 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] p-2 shadow-[var(--shadow-pop)]">
+                <div className="mb-2 grid grid-cols-2 gap-1.5 border-b border-[var(--line)] pb-2">
                   {[
                     ["overview", t("table.overview"), null],
                     ["technical", t("table.technical"), TECHNICAL_COLUMNS],
@@ -510,7 +510,7 @@ export function PlayerTable() {
                         setColumnVisibility(visibility);
                         setColumnsOpen(false);
                       }}
-                      className="rounded-[5px] border border-[var(--line)] px-1.5 py-1 text-[10px] text-[var(--muted)] hover:border-[var(--accent-line)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-strong)]"
+                      className="rounded-full bg-[var(--surface-2)] px-2 py-1 text-[10px] font-medium text-[var(--ink)] hover:bg-[var(--surface-3)]"
                     >
                       {label as string}
                     </button>
@@ -525,10 +525,10 @@ export function PlayerTable() {
                       key={column.id}
                       type="button"
                       onClick={() => column.toggleVisibility()}
-                      className="flex w-full items-center justify-between rounded-[5px] px-2 py-1.5 text-left text-[11px] hover:bg-[var(--surface-2)]"
+                      className="flex w-full items-center justify-between rounded-[10px] px-2 py-1.5 text-left text-[11px] hover:bg-[var(--surface-2)]"
                     >
                       <span>{String(column.columnDef.header)}</span>
-                      <span className={column.getIsVisible() ? "text-[var(--accent)]" : "text-[var(--line-strong)]"}>
+                      <span className={column.getIsVisible() ? "text-[var(--accent-strong)]" : "text-[var(--line-strong)]"}>
                         {column.getIsVisible() ? t("table.shown") : <EyeOff size={11} />}
                       </span>
                     </button>
@@ -561,7 +561,7 @@ export function PlayerTable() {
           />
         ) : (
           <table className="w-full border-separate border-spacing-0 text-left" style={{ tableLayout: "fixed" }}>
-            <thead className="sticky top-0 z-20 bg-[var(--surface)]/95 backdrop-blur">
+            <thead className="sticky top-0 z-20 bg-[var(--surface-2)]">
               <tr>
                 {table.getHeaderGroups()[0].headers.map((header) => {
                   const sortKey = sortableIds[header.id];
@@ -572,9 +572,9 @@ export function PlayerTable() {
                       key={header.id}
                       style={{ width: header.getSize() }}
                       className={cn(
-                        "border-b border-[var(--line)] px-2 py-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]",
-                        header.id === "name" && "sticky left-0 z-30 bg-[var(--surface)]",
-                        header.id === "compare" && "sticky left-0 z-30 bg-[var(--surface)]",
+                        "border-b border-[var(--line)] px-2.5 py-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]",
+                        header.id === "name" && "sticky left-0 z-30 bg-[var(--surface-2)]",
+                        header.id === "compare" && "sticky left-0 z-30 bg-[var(--surface-2)]",
                         sortKey && "cursor-pointer select-none hover:text-[var(--ink)]",
                         "relative",
                       )}
@@ -587,12 +587,12 @@ export function PlayerTable() {
                           (activeRule ? (
                             <>
                               {activeRule.dir === "asc" ? (
-                                <ArrowUp size={10} className="text-[var(--accent)]" />
+                                <ArrowUp size={10} className="text-[var(--accent-strong)]" />
                               ) : (
-                                <ArrowDown size={10} className="text-[var(--accent)]" />
+                                <ArrowDown size={10} className="text-[var(--accent-strong)]" />
                               )}
                               {sort.length > 1 && (
-                                <span className="rounded bg-[var(--accent-soft)] px-1 font-mono text-[8px] text-[var(--accent-strong)]">
+                                <span className="rounded-full bg-[var(--active)] px-1 font-mono text-[8px] text-[var(--on-active)]">
                                   {sortIndex + 1}
                                 </span>
                               )}
@@ -608,7 +608,7 @@ export function PlayerTable() {
                           onMouseDown={header.getResizeHandler()}
                           onTouchStart={header.getResizeHandler()}
                           onClick={(event) => event.stopPropagation()}
-                          className="absolute right-0 top-0 h-full w-1 cursor-col-resize select-none hover:bg-[var(--accent-line)]"
+                          className="absolute right-0 top-0 h-full w-1 cursor-col-resize select-none hover:bg-[var(--active)]"
                         />
                       )}
                     </th>
@@ -627,7 +627,7 @@ export function PlayerTable() {
                     data-compare={isCompare}
                     tabIndex={0}
                     aria-selected={isSelected}
-                    className="table-row group focus-ring cursor-pointer border-b border-[var(--line)]/70"
+                    className="table-row group focus-ring cursor-pointer"
                     onClick={() => setSelectedUid(row.original.uid)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" || event.key === " ") {
@@ -641,7 +641,7 @@ export function PlayerTable() {
                         key={cell.id}
                         style={{ width: cell.column.getSize() }}
                         className={cn(
-                          "h-[38px] border-b border-[var(--line)]/60 px-2 align-middle",
+                          "h-[40px] border-b border-[var(--line)]/70 px-2.5 align-middle",
                           cell.column.id === "name" &&
                             "sticky left-0 z-10 bg-[var(--surface)] group-hover:bg-[var(--surface-2)]",
                           cell.column.id === "compare" &&
@@ -664,7 +664,7 @@ export function PlayerTable() {
         )}
       </div>
 
-      <div className="flex h-9 shrink-0 items-center justify-between border-t border-[var(--line)] bg-[var(--surface)] px-3">
+      <div className="flex h-10 shrink-0 items-center justify-between border-t border-[var(--line)] bg-[var(--surface)] px-4">
         <div className="flex items-center gap-2 text-[10px] text-[var(--muted)]">
           <Users size={11} />
           <span>{t("table.serverPagination", { size: pageSize })}</span>
@@ -690,7 +690,7 @@ export function PlayerTable() {
           >
             <ChevronLeft size={13} />
           </Button>
-          <span className="min-w-16 text-center font-mono text-[10px] text-[var(--muted)]">
+          <span className="min-w-16 rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-center font-mono text-[10px] font-semibold text-[var(--ink)]">
             {currentPage + 1} / {totalPages}
           </span>
           <Button

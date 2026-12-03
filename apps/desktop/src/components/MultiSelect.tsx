@@ -70,10 +70,10 @@ export function MultiSelect({
         type="button"
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "focus-ring flex h-8 w-full items-center justify-between gap-2 rounded-[7px] border bg-[var(--surface)] px-2.5 text-left text-xs transition-colors hover:border-[var(--line-strong)]",
+          "focus-ring flex h-8 w-full items-center justify-between gap-2 rounded-[12px] border bg-[var(--surface)] px-3 text-left text-xs transition-colors hover:border-[var(--ink)]",
           selected.length
-            ? "border-[var(--accent-line)] text-[var(--ink)]"
-            : "border-[var(--line)] text-[var(--muted)]",
+            ? "border-[var(--ink)] font-medium text-[var(--ink)]"
+            : "border-[var(--line-strong)] text-[var(--muted)]",
         )}
       >
         <span className="truncate">{label}</span>
@@ -103,13 +103,13 @@ export function MultiSelect({
         </span>
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 overflow-hidden rounded-[9px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 overflow-hidden rounded-[16px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-pop)]">
           {searchable && (
             <div className="border-b border-[var(--line)] p-2">
               <div className="relative">
                 <Search
                   size={13}
-                  className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[var(--muted)]"
+                  className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"
                 />
                 <Input
                   autoFocus
@@ -132,7 +132,7 @@ export function MultiSelect({
               return (
                 <label
                   key={option.id}
-                  className="flex cursor-pointer items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 hover:bg-[var(--surface-2)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)]"
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-[10px] px-2 py-1.5 hover:bg-[var(--surface-2)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--focus)]"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <input
@@ -143,7 +143,7 @@ export function MultiSelect({
                     />
                     <CheckboxBox
                       checked={checked}
-                      className="peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent)] peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-[var(--surface)]"
+                      className="peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--focus)] peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-[var(--surface)]"
                     />
                     <span className="truncate text-[11px] text-[var(--ink)]">{option.name}</span>
                   </span>

@@ -440,9 +440,9 @@ export function EditPlayerDialog() {
                 type="button"
                 onClick={() => setTab(key as Tab)}
                 className={cn(
-                  "focus-ring rounded-[6px] px-2.5 py-1 text-[11px] font-medium transition-colors",
+                  "focus-ring rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors",
                   currentTab === key
-                    ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+                    ? "bg-[var(--active)] text-[var(--on-active)]"
                     : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
                 )}
               >
@@ -501,7 +501,7 @@ export function EditPlayerDialog() {
           )}
           {currentTab === "attributes" && (
             <div className="space-y-4">
-              <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+              <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
                 {t("edit.attributeScale")}
               </div>
               {attributeGroups.map((group) => (
@@ -577,7 +577,7 @@ export function EditPlayerDialog() {
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] text-[var(--muted)]">
+                  <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] text-[var(--muted)]">
                     {t("edit.personalityUnavailable")}
                   </div>
                 )}
@@ -603,7 +603,7 @@ export function EditPlayerDialog() {
             />
           )}
 
-          <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+          <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
             {t("edit.outputHint")} {t("edit.warning.singlePlayer")}
           </div>
           {error && (
@@ -691,7 +691,7 @@ function AbilityTab({
         onPosition={onEstimatePosition}
         onUseEstimate={onUseEstimate}
       />
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3 text-[11px] leading-relaxed text-[var(--muted)]">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-3 text-[11px] leading-relaxed text-[var(--muted)]">
         {t("edit.attributeBudget")}
       </div>
     </div>
@@ -895,7 +895,7 @@ function AttributeEditor({
           max={max}
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="h-1 flex-1 accent-[var(--accent)]"
+          className="h-1 flex-1 accent-[var(--control)]"
           aria-label={label}
         />
         <Input
@@ -941,7 +941,7 @@ function ContractTab({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5">
+      <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2.5">
         <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[11px]">
           <ContractField
             label={t("edit.contract.club")}
@@ -977,7 +977,7 @@ function ContractTab({
       </div>
 
       {!available && (
-        <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+        <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
           {t("edit.contractUnavailable")}
         </div>
       )}
@@ -988,12 +988,12 @@ function ContractTab({
         </div>
       )}
       {contract?.on_loan && (
-        <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+        <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
           {t("edit.contractLoanNote")}
         </div>
       )}
       {futureContract && (
-        <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+        <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
           {t("edit.contractFutureNote")}
         </div>
       )}
@@ -1030,7 +1030,7 @@ function ContractTab({
         </div>
       )}
 
-      <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+      <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
         {t("edit.contractNote")}
       </div>
     </div>
@@ -1066,7 +1066,7 @@ function TraitsTab({
   const { t } = useI18n();
   if (!available) {
     return (
-      <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] text-[var(--muted)]">
+      <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] text-[var(--muted)]">
         {t("edit.traitsUnavailable")}
       </div>
     );
@@ -1088,7 +1088,7 @@ function TraitsTab({
           {t("edit.traitCount", { count: selected.size })}
         </span>
       </div>
-      <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+      <div className="rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
         {t("edit.note.traits")}
       </div>
       <div className="thin-scroll grid max-h-[430px] grid-cols-2 gap-x-4 gap-y-2 overflow-y-auto rounded-xl border border-[var(--line)] p-3">

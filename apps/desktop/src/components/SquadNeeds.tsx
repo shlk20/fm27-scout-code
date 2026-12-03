@@ -49,7 +49,7 @@ export function SquadNeedsSection({
   }
 
   return (
-    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">
+    <div className="rounded-[16px] bg-[var(--surface-2)] p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-[11px] font-semibold text-[var(--ink)]">
           {t("analysis.squadNeeds")}
@@ -60,7 +60,7 @@ export function SquadNeedsSection({
         {groups.map((need) => (
           <div
             key={need.position_group}
-            className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-2"
+            className="rounded-[12px] bg-[var(--surface)] p-2.5"
           >
             <div className="flex items-center justify-between gap-2 text-[10px]">
               <span className="truncate font-semibold text-[var(--ink)]">

@@ -58,6 +58,7 @@ export default function App() {
   const pendingOpen = useAppStore((state) => state.pendingOpen);
   const helpOpen = useAppStore((state) => state.helpOpen);
   const theme = useAppStore((state) => state.theme);
+  const palette = useAppStore((state) => state.palette);
   const setSidebarOpen = useAppStore((state) => state.setSidebarOpen);
   const setInspectorOpen = useAppStore((state) => state.setInspectorOpen);
   const { chooseAndOpen, openPath } = useOpenSave();
@@ -75,12 +76,13 @@ export default function App() {
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && media.matches);
       root.classList.toggle("dark", dark);
+      root.dataset.palette = palette;
       root.style.colorScheme = dark ? "dark" : "light";
     };
     apply();
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
-  }, [theme]);
+  }, [theme, palette]);
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {

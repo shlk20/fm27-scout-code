@@ -166,9 +166,9 @@ export function ExportDialog() {
               type="button"
               disabled={value === "selected" && selected.length === 0}
               onClick={() => setScope(value as Scope)}
-              className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-colors disabled:opacity-40 ${
+              className={`flex w-full items-center justify-between rounded-[16px] border px-3.5 py-3 text-left transition-colors disabled:opacity-40 ${
                 scope === value
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  ? "border-[var(--active)] bg-[var(--accent-soft)]"
                   : "border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--line-strong)]"
               }`}
             >
@@ -189,9 +189,9 @@ export function ExportDialog() {
             <button
               type="button"
               onClick={() => setFormat("csv")}
-              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+              className={`flex items-center gap-2 rounded-[16px] border px-3.5 py-3 text-left transition-colors ${
                 format === "csv"
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  ? "border-[var(--active)] bg-[var(--accent-soft)]"
                   : "border-[var(--line)] bg-[var(--surface-2)]"
               }`}
             >
@@ -204,9 +204,9 @@ export function ExportDialog() {
             <button
               type="button"
               onClick={() => setFormat("json")}
-              className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+              className={`flex items-center gap-2 rounded-[16px] border px-3.5 py-3 text-left transition-colors ${
                 format === "json"
-                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  ? "border-[var(--active)] bg-[var(--accent-soft)]"
                   : "border-[var(--line)] bg-[var(--surface-2)]"
               }`}
             >
@@ -219,7 +219,7 @@ export function ExportDialog() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+        <div className="rounded-[16px] bg-[var(--surface-2)] px-3.5 py-2.5 text-[10px] leading-relaxed text-[var(--body)]">
           {t(exportingStaff ? "export.noteStaff" : "export.note")}
         </div>
       </div>

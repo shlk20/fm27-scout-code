@@ -44,15 +44,15 @@ export function ClubFilterSidebar() {
     (filters.sponsorshipAnnualMin != null || filters.sponsorshipAnnualMax != null ? 1 : 0);
 
   return (
-    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface)]/80">
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2.5">
+    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface-2)]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Filter size={14} className="text-[var(--accent)]" />
+          <Filter size={14} className="text-[var(--ink)]" />
           <span className="text-xs font-semibold tracking-wide text-[var(--ink)]">
             {t("filter.title")}
           </span>
           {activeCount > 0 && (
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-bold text-white">
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--active)] px-1 text-[10px] font-bold text-[var(--on-active)]">
               {activeCount}
             </span>
           )}
@@ -62,7 +62,7 @@ export function ClubFilterSidebar() {
           size="sm"
           onClick={reset}
           disabled={activeCount === 0}
-          className="h-6 px-1.5 text-[10px]"
+          className="h-6 px-1.5 text-[10px] hover:bg-[var(--surface)]"
         >
           <RotateCcw size={11} />
           {t("clubs.reset")}
@@ -82,7 +82,7 @@ export function ClubFilterSidebar() {
         </section>
 
         <Section title={t("clubs.filter.gender")} icon={<SlidersHorizontal size={12} />}>
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 gap-1.5">
             {[
               { ids: [] as number[], label: t("filter.allGenders") },
               { ids: [0], label: t("filter.men") },
@@ -99,10 +99,10 @@ export function ClubFilterSidebar() {
                   type="button"
                   onClick={() => patch({ genders: option.ids })}
                   className={cn(
-                    "flex items-center justify-center rounded-[6px] border px-2 py-1.5 text-[10px] transition-colors",
+                    "flex items-center justify-center rounded-full px-2 py-1.5 text-[10px] font-medium transition-colors",
                     active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-strong)]"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]",
+                      ? "bg-[var(--active)] font-semibold text-[var(--on-active)]"
+                      : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                   )}
                 >
                   <span className="truncate">{option.label}</span>

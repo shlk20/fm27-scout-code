@@ -91,9 +91,9 @@ export function ClubInspector() {
       className="flex h-full w-[372px] shrink-0 flex-col border-l border-[var(--line)] bg-[var(--surface)]"
       style={tabBarWidth > 0 ? { minWidth: tabBarWidth } : undefined}
     >
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2">
-        <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--muted)]">
-          <Building2 size={13} className="text-[var(--accent)]" />
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 text-[11px] font-semibold text-[var(--ink)]">
+          <Building2 size={13} className="text-[var(--ink)]" />
           {t("clubs.inspector.profile")}
         </div>
         <div className="flex items-center gap-1">
@@ -120,11 +120,11 @@ export function ClubInspector() {
 
       <div className="border-b border-[var(--line)] px-4 pb-3 pt-3">
         <div className="flex items-start gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] text-sm font-bold text-[var(--muted)]">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--avatar)] text-sm font-black text-[var(--on-avatar)]">
             {initials(club.name)}
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-[17px] font-semibold leading-tight tracking-tight text-[var(--ink)]">
+            <h2 className="font-display truncate text-[19px] leading-tight text-[var(--ink)]">
               {club.name}
             </h2>
             <div className="mt-0.5 truncate text-[11px] text-[var(--muted)]">
@@ -166,7 +166,7 @@ export function ClubInspector() {
 
       <div
         ref={tabBarRef}
-        className="flex gap-1 overflow-hidden border-b border-[var(--line)] px-2 pt-1"
+        className="flex gap-1 overflow-hidden border-b border-[var(--line)] px-2 pt-1.5"
       >
         {(
           [
@@ -183,10 +183,10 @@ export function ClubInspector() {
             data-testid={`club-tab-${value}`}
             onClick={() => setTab(value)}
             className={cn(
-              "focus-ring shrink-0 whitespace-nowrap rounded-t-lg border-b-2 px-2.5 py-2 text-[10px] font-medium transition-colors",
+              "focus-ring shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-colors",
               tab === value
-                ? "border-[var(--accent)] bg-[var(--surface-2)] text-[var(--accent-strong)]"
-                : "border-transparent text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
+                ? "bg-[var(--active)] text-[var(--on-active)]"
+                : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
             )}
           >
             {label}
@@ -194,7 +194,7 @@ export function ClubInspector() {
         ))}
       </div>
 
-      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto p-3">
+      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-3">
         {tab === "overview" && (
           <OverviewTab detail={detail} />
         )}
@@ -248,7 +248,7 @@ function OverviewTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
         />
       </div>
       {club.parent_club_uid != null && (
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-2.5">
           <div className="text-[9px] uppercase tracking-wider text-[var(--muted)]">
             {t("clubs.inspector.parent")}
           </div>
@@ -263,7 +263,7 @@ function OverviewTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
         </div>
       )}
       {detail.child_clubs.length > 0 && (
-        <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+        <div className="rounded-[16px] bg-[var(--surface-2)] p-2.5">
           <div className="text-[9px] uppercase tracking-wider text-[var(--muted)]">
             {t("clubs.inspector.children")}
           </div>
@@ -515,7 +515,7 @@ function FinancesTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
         />
       </div>
 
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-2.5">
         <div className="text-[9px] uppercase tracking-wider text-[var(--muted)]">
           {t("clubs.inspector.budgetVsPayroll")}
         </div>
@@ -545,7 +545,7 @@ function FinancesTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+      <div className="rounded-[16px] bg-[var(--surface-2)] p-2.5">
         <div className="text-[9px] uppercase tracking-wider text-[var(--muted)]">
           {t("clubs.inspector.history")}
         </div>
@@ -676,7 +676,7 @@ function SponsorshipsTab({
 
       <div
         data-testid="sponsorship-active"
-        className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5"
+        className="rounded-[16px] bg-[var(--surface-2)] p-2.5"
       >
         <div className="text-[9px] uppercase tracking-wider text-[var(--muted)]">
           {t("clubs.sponsorship.activeSection")}
@@ -700,7 +700,7 @@ function SponsorshipsTab({
       </div>
 
       {other.length > 0 && (
-        <details className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+        <details className="rounded-[16px] bg-[var(--surface-2)] p-2.5">
           <summary className="cursor-pointer text-[9px] uppercase tracking-wider text-[var(--muted)]">
             {t("clubs.sponsorship.other")} ({other.length})
           </summary>
@@ -871,7 +871,7 @@ function StadiumTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
   ];
   return (
     <div className="space-y-3">
-      <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-2)]">
+      <div className="overflow-hidden rounded-[16px] bg-[var(--surface-2)]">
         <div className="flex items-center gap-1.5 border-b border-[var(--line)] px-2.5 py-2 text-[9px] uppercase tracking-wider text-[var(--muted)]">
           <Building2 size={11} />
           {t("clubs.inspector.facilities")}
@@ -920,7 +920,7 @@ function StadiumTab({ detail }: { detail: import("@/lib/types").ClubDetail }) {
         detail.stadiums.map((stadium) => (
           <div
             key={stadium.uid}
-            className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5"
+            className="rounded-[16px] bg-[var(--surface-2)] p-2.5"
           >
             <div className="flex items-start gap-2">
               <MapPin size={14} className="mt-0.5 text-[var(--accent)]" />
@@ -966,7 +966,7 @@ function Info({
   tone?: "default" | "danger";
 }) {
   return (
-    <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5">
+    <div className="rounded-[12px] bg-[var(--surface-2)] px-2 py-1.5">
       <div className="text-[8px] uppercase tracking-wider text-[var(--muted)]">{label}</div>
       <div
         className={cn(
@@ -990,7 +990,7 @@ function MiniStat({
   tone?: "default" | "danger";
 }) {
   return (
-    <div className="rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5">
+    <div className="rounded-[12px] bg-[var(--surface-2)] px-2 py-1.5">
       <div className="truncate text-[8px] uppercase tracking-wider text-[var(--muted)]">
         {label}
       </div>

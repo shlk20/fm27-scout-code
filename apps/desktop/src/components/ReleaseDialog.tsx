@@ -116,7 +116,7 @@ export function ReleaseDialog() {
             <span>{t("release.riskWarning")}</span>
           </div>
 
-          <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5">
+          <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2.5">
             <div className="text-[12px] font-semibold text-[var(--ink)]">
               {player.name ?? t("common.unnamedPlayer")}
             </div>
@@ -132,7 +132,7 @@ export function ReleaseDialog() {
           </div>
 
           {(pendingEdit || pendingTransfer || pendingRelease) && (
-            <div className="space-y-1 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
+            <div className="space-y-1 rounded-[12px] bg-[var(--surface-2)] px-3 py-2 text-[10px] leading-relaxed text-[var(--muted)]">
               {pendingEdit && <div>{t("transfer.pendingNote")}</div>}
               {pendingTransfer && (
                 <div className="text-[var(--danger)]">
@@ -161,7 +161,7 @@ export function ReleaseDialog() {
                 <div className="mt-1 opacity-80">{t("release.guardHint")}</div>
               </div>
             ) : plan ? (
-              <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2.5">
+              <div className="rounded-[16px] bg-[var(--surface-2)] px-3 py-2.5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-[9px] uppercase tracking-wide text-[var(--muted)]">

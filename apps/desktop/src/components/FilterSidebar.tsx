@@ -144,15 +144,15 @@ export function FilterSidebar() {
   }, [dataMode, filters, summary?.game_date, t]);
 
   return (
-    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface)]/80">
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2.5">
+    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface-2)]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Filter size={14} className="text-[var(--accent)]" />
+          <Filter size={14} className="text-[var(--ink)]" />
           <span className="text-xs font-semibold tracking-wide text-[var(--ink)]">
             {t("filter.title")}
           </span>
           {activeCount > 0 && (
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-bold text-white">
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--active)] px-1 text-[10px] font-bold text-[var(--on-active)]">
               {activeCount}
             </span>
           )}
@@ -162,15 +162,15 @@ export function FilterSidebar() {
           size="sm"
           onClick={resetFilters}
           disabled={activeCount === 0}
-          className="h-6 px-1.5 text-[10px]"
+          className="h-6 px-2 text-[10px] hover:bg-[var(--surface)]"
         >
           <RotateCcw size={11} />
           {t("filter.reset")}
         </Button>
       </div>
 
-      <div className="thin-scroll flex-1 space-y-5 overflow-y-auto px-3 py-3.5">
-        <section className="grid grid-cols-2 gap-1">
+      <div className="thin-scroll flex-1 space-y-5 overflow-y-auto px-3.5 py-3.5">
+        <section className="grid grid-cols-2 gap-1.5">
           {presets.map(({ id, label, patch, active }) => (
             <button
               key={id}
@@ -181,8 +181,8 @@ export function FilterSidebar() {
               }}
               className={
                 active
-                  ? "rounded-[7px] border border-[var(--accent)] bg-[var(--accent-soft)] px-2 py-1.5 text-[10px] font-semibold text-[var(--accent-strong)]"
-                  : "rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5 text-[10px] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]"
+                  ? "rounded-full bg-[var(--active)] px-2.5 py-1.5 text-[10px] font-semibold text-[var(--on-active)]"
+                  : "rounded-full bg-[var(--surface)] px-2.5 py-1.5 text-[10px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-3)]"
               }
             >
               {label}
@@ -199,7 +199,7 @@ export function FilterSidebar() {
                 setViewNameDraft(t("filter.viewDefaultName", { count: savedViews.length + 1 }));
                 setSavingView(true);
               }}
-              className="rounded px-1 text-[10px] font-medium text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
+              className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-strong)] transition-colors hover:bg-[var(--active)] hover:text-[var(--on-active)]"
             >
               {t("filter.saveView")}
             </button>
@@ -222,8 +222,9 @@ export function FilterSidebar() {
                 className="h-6 flex-1 text-[10px]"
               />
               <Button
+                variant="primary"
                 size="sm"
-                className="h-6 px-1.5 text-[10px]"
+                className="h-6 px-2 text-[10px]"
                 onClick={() => {
                   if (viewNameDraft.trim()) {
                     saveView(viewNameDraft);
@@ -237,7 +238,7 @@ export function FilterSidebar() {
             </div>
           )}
           {savedViews.length === 0 ? (
-            <div className="rounded-[6px] border border-dashed border-[var(--line)] px-2 py-1.5 text-[9px] text-[var(--muted)]">
+            <div className="rounded-[12px] bg-[var(--surface)] px-3 py-2 text-[9px] text-[var(--muted)]">
               {t("filter.noViews")}
             </div>
           ) : (
@@ -245,19 +246,19 @@ export function FilterSidebar() {
               {savedViews.map((view) => (
                 <div
                   key={view.id}
-                  className="flex items-center gap-1 rounded-[6px] border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1"
+                  className="flex items-center gap-1 rounded-[12px] bg-[var(--surface)] px-2.5 py-1.5"
                 >
                   <button
                     type="button"
                     onClick={() => applyView(view.id)}
-                    className="min-w-0 flex-1 truncate text-left text-[10px] text-[var(--ink)] hover:text-[var(--accent-strong)]"
+                    className="min-w-0 flex-1 truncate text-left text-[10px] font-medium text-[var(--ink)] hover:text-[var(--accent-strong)]"
                   >
                     {view.name}
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteView(view.id)}
-                    className="rounded px-0.5 text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--danger)]"
+                    className="rounded-full p-0.5 text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--danger)]"
                     aria-label={t("filter.deleteView", { name: view.name })}
                   >
                     <X size={10} />
@@ -290,7 +291,7 @@ export function FilterSidebar() {
         </section>
 
         <Section title={t("filter.genderStatus")} icon={<SlidersHorizontal size={12} />}>
-          <div className="grid grid-cols-2 gap-1">
+          <div className="grid grid-cols-2 gap-1.5">
             {[
               { ids: [] as number[], label: t("filter.allGenders"), testId: "gender-all" },
               { ids: [0], label: t("filter.men"), testId: "gender-men" },
@@ -314,19 +315,19 @@ export function FilterSidebar() {
                   data-testid={option.testId}
                   onClick={() => patchFilters({ genders: option.ids })}
                   className={cn(
-                    "flex items-center justify-between rounded-[6px] border px-2 py-1.5 text-[10px] transition-colors",
+                    "flex items-center justify-between rounded-[12px] px-2.5 py-1.5 text-[10px] transition-colors",
                     active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-strong)]"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]",
+                      ? "bg-[var(--active)] font-semibold text-[var(--on-active)]"
+                      : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                   )}
                 >
                   <span>{option.label}</span>
-                  {count != null && <span className="font-mono text-[9px] opacity-70">{count}</span>}
+                  {count != null && <span className="font-mono text-[9px] opacity-75">{count}</span>}
                 </button>
               );
             })}
           </div>
-          <div className="grid grid-cols-2 gap-1">
+          <div className="grid grid-cols-2 gap-1.5">
             {[
               ["", t("filter.allStatuses")],
               ["injured", t("filter.status.injured")],
@@ -356,14 +357,14 @@ export function FilterSidebar() {
                     patchFilters({ availability: value || null })
                   }
                   className={cn(
-                    "flex items-center justify-between rounded-[6px] border px-2 py-1.5 text-[10px] transition-colors",
+                    "flex items-center justify-between rounded-[12px] px-2.5 py-1.5 text-[10px] transition-colors",
                     active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-strong)]"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]",
+                      ? "bg-[var(--active)] font-semibold text-[var(--on-active)]"
+                      : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                   )}
                 >
                   <span>{label}</span>
-                  {count != null && <span className="font-mono text-[9px] opacity-70">{count}</span>}
+                  {count != null && <span className="font-mono text-[9px] opacity-75">{count}</span>}
                 </button>
               );
             })}
@@ -463,7 +464,7 @@ export function FilterSidebar() {
         </Section>
 
         <Section title={t("filter.positions")} icon={<CircleHelp size={12} />}>
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 gap-1.5">
             {POSITION_ROWS.flat().map((position, index) =>
               position ? (
                 <button
@@ -471,10 +472,10 @@ export function FilterSidebar() {
                   type="button"
                   onClick={() => togglePosition(position)}
                   className={cn(
-                    "focus-ring flex h-7 items-center justify-center rounded-[6px] border font-mono text-[10px] font-semibold transition-colors",
+                    "focus-ring flex h-7 items-center justify-center rounded-full font-mono text-[10px] font-semibold transition-colors",
                     filters.positions.includes(position)
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]",
+                      ? "bg-[var(--active)] text-[var(--on-active)]"
+                      : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                   )}
                 >
                   {POSITION_LABELS[position]}
@@ -495,7 +496,7 @@ export function FilterSidebar() {
                 onChange={(event) =>
                   patchFilters({ positionMin: Number(event.target.value) })
                 }
-                className="h-1 w-24 accent-[var(--accent)]"
+                className="h-1 w-24 accent-[var(--control)]"
               />
               <span className="w-5 text-right font-mono text-[var(--ink)]">
                 {filters.positionMin}
@@ -528,16 +529,16 @@ export function FilterSidebar() {
             {filters.attributes.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-2"
+                className="rounded-[12px] bg-[var(--surface)] p-2.5"
               >
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-[11px] font-medium text-[var(--ink)]">
+                  <span className="text-[11px] font-semibold text-[var(--ink)]">
                     {attributeLabel(rule.key, locale)}
                   </span>
                   <button
                     type="button"
                     onClick={() => removeAttribute(rule.id)}
-                    className="rounded p-0.5 text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--danger)]"
+                    className="rounded-full p-0.5 text-[var(--muted)] hover:bg-[var(--surface-3)] hover:text-[var(--danger)]"
                     aria-label={t("filter.removeAttribute")}
                   >
                     <X size={11} />
@@ -555,7 +556,7 @@ export function FilterSidebar() {
                         min: event.target.value === "" ? null : Number(event.target.value),
                       })
                     }
-                    className="h-6 w-full rounded-[5px] border border-[var(--line)] bg-[var(--surface)] px-1.5 font-mono text-[10px]"
+                    className="h-6 w-full rounded-[8px] border border-[var(--line-strong)] bg-[var(--surface)] px-2 font-mono text-[10px]"
                   />
                   <span className="text-[10px] text-[var(--muted)]">–</span>
                   <input
@@ -569,7 +570,7 @@ export function FilterSidebar() {
                         max: event.target.value === "" ? null : Number(event.target.value),
                       })
                     }
-                    className="h-6 w-full rounded-[5px] border border-[var(--line)] bg-[var(--surface)] px-1.5 font-mono text-[10px]"
+                    className="h-6 w-full rounded-[8px] border border-[var(--line-strong)] bg-[var(--surface)] px-2 font-mono text-[10px]"
                   />
                 </div>
               </div>
@@ -608,7 +609,7 @@ export function FilterSidebar() {
                 onChange={(event) =>
                   patchFilters({ contractEndBefore: event.target.value || null })
                 }
-                className="h-7 w-full rounded-[6px] border border-[var(--line)] bg-[var(--surface)] px-1.5 text-[10px]"
+                className="h-7 w-full rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface)] px-2 text-[10px]"
               />
             </div>
             <div className="space-y-1">
@@ -619,7 +620,7 @@ export function FilterSidebar() {
                 onChange={(event) =>
                   patchFilters({ contractEndAfter: event.target.value || null })
                 }
-                className="h-7 w-full rounded-[6px] border border-[var(--line)] bg-[var(--surface)] px-1.5 text-[10px]"
+                className="h-7 w-full rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface)] px-2 text-[10px]"
               />
             </div>
           </div>

@@ -79,15 +79,15 @@ export function StaffFilterSidebar() {
   );
 
   return (
-    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface)]/80">
-      <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-2.5">
+    <aside className="flex h-full w-[252px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--surface-2)]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Filter size={14} className="text-[var(--accent)]" />
+          <Filter size={14} className="text-[var(--ink)]" />
           <span className="text-xs font-semibold tracking-wide text-[var(--ink)]">
             {t("staff.filter.title")}
           </span>
           {activeCount > 0 && (
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-bold text-white">
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--active)] px-1 text-[10px] font-bold text-[var(--on-active)]">
               {activeCount}
             </span>
           )}
@@ -97,7 +97,7 @@ export function StaffFilterSidebar() {
           size="sm"
           onClick={resetFilters}
           disabled={activeCount === 0}
-          className="h-6 px-1.5 text-[10px]"
+          className="h-6 px-1.5 text-[10px] hover:bg-[var(--surface)]"
         >
           <RotateCcw size={11} />
           {t("filter.reset")}
@@ -151,15 +151,15 @@ export function StaffFilterSidebar() {
                   type="button"
                   onClick={() => patchFilters({ hasContract: option.value })}
                   className={cn(
-                    "flex items-center justify-between rounded-[6px] border px-2 py-1.5 text-[10px] transition-colors",
+                    "flex items-center justify-between rounded-[12px] px-2.5 py-1.5 text-[10px] transition-colors",
                     active
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent-strong)]"
-                      : "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]",
+                      ? "bg-[var(--active)] font-semibold text-[var(--on-active)]"
+                      : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-3)]",
                   )}
                 >
                   <span>{option.label}</span>
                   {option.count != null && (
-                    <span className="font-mono text-[9px] opacity-70">{option.count}</span>
+                    <span className="font-mono text-[9px] opacity-75">{option.count}</span>
                   )}
                 </button>
               );
@@ -256,7 +256,7 @@ export function StaffFilterSidebar() {
             {filters.roles.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-2"
+                className="rounded-[12px] bg-[var(--surface)] p-2.5"
               >
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-[var(--ink)]">
@@ -284,7 +284,7 @@ export function StaffFilterSidebar() {
                       onChange={(event) =>
                         updateRole(rule.id, { min: Number(event.target.value) })
                       }
-                      className="h-1 w-24 accent-[var(--accent)]"
+                      className="h-1 w-24 accent-[var(--control)]"
                     />
                     <span className="w-5 text-right font-mono text-[10px] text-[var(--ink)]">
                       {rule.min ?? STAFF_ROLE_GREEN_THRESHOLD}
@@ -319,7 +319,7 @@ export function StaffFilterSidebar() {
             {filters.attributes.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-[7px] border border-[var(--line)] bg-[var(--surface-2)] p-2"
+                className="rounded-[12px] bg-[var(--surface)] p-2.5"
               >
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="text-[11px] font-medium text-[var(--ink)]">

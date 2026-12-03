@@ -79,16 +79,16 @@ export function initials(name: string | null | undefined): string {
 }
 
 /** Neutral chip styling shared by all CA labels. */
-export const caLabelClass = "text-[var(--muted)] bg-[var(--surface-2)] border-[var(--line)]";
+export const caLabelClass = "text-[var(--ink)] bg-[var(--surface-2)] border-transparent";
 
 /** Badge tone for a player's PA label, using the scouting potential bands. */
 export function paTone(pa: number | null | undefined): string {
-  if (pa == null) return "text-[var(--muted)] bg-[var(--surface-2)] border-[var(--line)]";
-  if (pa >= 180) return "text-[var(--pa-ink)] bg-[var(--pa-180)] border-[var(--pa-line)]";
-  if (pa >= 170) return "text-[var(--pa-ink)] bg-[var(--pa-170)] border-[var(--pa-line)]";
-  if (pa >= 160) return "text-[var(--pa-ink)] bg-[var(--pa-160)] border-[var(--pa-line)]";
-  if (pa >= 150) return "text-[var(--pa-ink)] bg-[var(--pa-150)] border-[var(--pa-line)]";
-  return "text-[var(--pa-ink)] bg-[var(--pa-low)] border-[var(--pa-line)]";
+  if (pa == null) return "text-[var(--muted)] bg-[var(--surface-2)] border-transparent";
+  if (pa >= 180) return "text-[var(--pa-ink)] bg-[var(--pa-180)] border-transparent";
+  if (pa >= 170) return "text-[var(--pa-ink)] bg-[var(--pa-170)] border-transparent";
+  if (pa >= 160) return "text-[var(--pa-ink)] bg-[var(--pa-160)] border-transparent";
+  if (pa >= 150) return "text-[var(--pa-ink)] bg-[var(--pa-150)] border-transparent";
+  return "text-[var(--pa-ink)] bg-[var(--pa-low)] border-transparent";
 }
 
 /** Convert a stored raw attribute (1-100) to the game's displayed 1-20 value. */
@@ -97,10 +97,10 @@ export function displayAttributeValue(raw: number): number {
 }
 
 export function attributeTone(value: number): string {
-  if (value >= 16) return "bg-[var(--gold)] text-[var(--gold-contrast)]";
-  if (value >= 13) return "bg-[var(--success-emphasis)] text-white";
+  if (value >= 16) return "bg-[var(--gold-raw)] text-[var(--gold-contrast)]";
+  if (value >= 13) return "bg-[var(--primary)] text-[var(--on-primary)]";
   if (value >= 10) return "bg-[var(--accent-soft)] text-[var(--accent-strong)]";
-  if (value >= 7) return "bg-[var(--surface-3)] text-[var(--muted)]";
+  if (value >= 7) return "bg-[var(--surface-3)] text-[var(--ink)]";
   return "bg-[var(--danger-soft)] text-[var(--danger)]";
 }
 
