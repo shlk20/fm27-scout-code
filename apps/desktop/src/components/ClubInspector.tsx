@@ -166,7 +166,7 @@ export function ClubInspector() {
 
       <div
         ref={tabBarRef}
-        className="flex gap-1 overflow-hidden border-b border-[var(--line)] px-2 pt-1.5"
+        className="flex gap-0.5 overflow-hidden border-b border-[var(--line)] px-2 py-1.5"
       >
         {(
           [
@@ -183,9 +183,9 @@ export function ClubInspector() {
             data-testid={`club-tab-${value}`}
             onClick={() => setTab(value)}
             className={cn(
-              "focus-ring shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-colors",
+              "focus-ring shrink-0 whitespace-nowrap rounded-[6px] px-2 py-1 text-[10px] font-medium transition-colors",
               tab === value
-                ? "bg-[var(--active)] text-[var(--on-active)]"
+                ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
                 : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]",
             )}
           >
