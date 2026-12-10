@@ -10,11 +10,13 @@ refuse to overwrite the source file.
 ## Supported saves
 
 - FM27 builds `27.0.0+2486695`, `27.0.0+2493426`, `27.0.1+2494687`,
-  `27.0.1+2503222`, `27.1.0+2505117` and `27.1.1+2511875`
+  `27.0.1+2503222`, `27.1.0+2505117`, `27.1.1+2511875` and `27.2.0+2531741`
 - `game_db` schema 4000
 
-All six builds share the same player, contract and club-edit layout. The editor
-refuses other builds and schemas instead of guessing field offsets.
+All seven builds share the same player, contract and club-edit layout. Build
+`27.2.0+2531741` changes the stadium row size, but the capacity fields stay at
+the same offsets. The editor refuses other builds and schemas instead of
+guessing field offsets.
 
 Build support is keyed on the exact number after `+`, not on the game version:
 `27.0.1` is the game version string, while `2494687` identifies the build that

@@ -372,3 +372,43 @@ at the same in-game date (2030-04-05), one save written by each build:
   field-verified.
 - The managed club resolves to A.C. Milan with manager `AP King` on the new
   build.
+
+Build `27.2.0+2531741` was verified against `27.1.1+2511875` on the same career
+at the same in-game date (2031-01-24), one save written by each build:
+
+- Both parses produced identical totals: 59,205 players (59,198 with a person
+  header, 641 markerless), 8,820 staff rows (8,819 with attributes, 7,596 with
+  roles), 26,127 clubs, 27,105 stadiums, 4,716 monthly finance rows, 1,982
+  sponsorship rows across 431 valid lists (one rejected), 2,080 competitions
+  with 6,239 stages, 57,755 contracts and 182,399 season-stat rows.
+- The only layout change is the stadium row: rows grow from 181 to 184 bytes,
+  inserting three bytes at +65 and shifting the pitch-min/max, flags and
+  inline-name offsets by three. All 27,105 rows decode identically, including
+  the 191 inline names, once the new shape is used.
+- The finance, sponsorship, competition and team-fixture tables matched
+  exactly. 117 clubs changed stored names (111 full names and 112 short
+  names); most are Brazilian clubs whose formal names were replaced by their
+  display names in the 27.2.0 data update (for example `Clube Atlético Mineiro`
+  became `Atlético Mineiro`), and a handful of other clubs had spelling or
+  capitalisation updates. Derived club names in players, contracts, staff,
+  season stats, future transfers and stadium owners follow those renames; no
+  other static field changed. All other stadium fields matched.
+- All 59,205 shared player identities matched. The only other differences were
+  mutable in-game values: 19,681 transfer values, 77 transfer-value states, 48
+  condition values, 27 match-sharpness values and 13 release-fee (clause kind
+  18) amounts.
+- Season-stat rows differ only in club name/short name (4,571 rows), following
+  the club renames. Staff rows differ only in club name (158 rows).
+- `editor_real_save` (CA/PA, attributes, personality, traits, wage and contract
+  end), the club-edit real-save test, the transfer real-save test and the
+  release real-save test passed against the new build, with every output
+  re-parsed and field-verified. The club-edit test includes a stadium-capacity
+  edit, which exercises the 184-byte row shape.
+- The managed club resolves to A.C. Milan with manager `AP King` on the new
+  build.
+
+Two fixture-specific assertions in the ignored real-save tests do not match this
+career: Parma's training facilities read 15 (the test expects 16) and one staff
+row has no attributes. Both results are identical when the 27.1.1 save of the
+same career is parsed, so they are properties of the test fixture, not the new
+build.

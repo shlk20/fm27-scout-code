@@ -36,7 +36,7 @@ pub use player::{
     scale_attribute, stored_attribute_index, trait_name,
 };
 pub use sponsorship::{SPONSOR_SUFFIX_68, SPONSOR_SUFFIX_73, SponsorLayout, SponsorSuffixLayout};
-pub use stadium::StadiumLayout;
+pub use stadium::{StadiumLayout, StadiumRowLayout};
 pub use staff::{
     STAFF_ATTRIBUTE_KEYS, STAFF_ROLE_KEYS, STAFF_ROLE_NAMES, StaffLayout, staff_job_name,
     staff_role_name,
@@ -44,7 +44,7 @@ pub use staff::{
 
 pub const GAME: &str = "FM27";
 /// Latest FM27 build whose save layout has been verified.
-pub const BUILD: &str = "27.1.1+2511875";
+pub const BUILD: &str = "27.2.0+2531741";
 /// Builds that share the verified FM27 save layout. Editing is limited to these
 /// exact builds so a layout change fails closed instead of guessing offsets.
 pub const EDITABLE_BUILDS: &[&str] = &[
@@ -53,6 +53,7 @@ pub const EDITABLE_BUILDS: &[&str] = &[
     "27.0.1+2494687",
     "27.0.1+2503222",
     "27.1.0+2505117",
+    "27.1.1+2511875",
     BUILD,
 ];
 pub const GAME_DB_SCHEMA: u32 = 4000;
@@ -87,15 +88,17 @@ pub fn editable_builds() -> String {
 /// before that list was scanned across every club record and its stored terms
 /// were decoded, and before build 27.1.1+2511875 was verified and the managed
 /// club was read for it, and before future transfers were confirmed against
-/// agreed transfer offers. The current cache also carries each player's home,
-/// current and world reputation for table display and filtering.
+/// agreed transfer offers, and before build 27.2.0+2531741 was verified and its
+/// three-byte stadium row insert was read. The current cache also carries each
+/// player's home, current and world reputation for table display and filtering.
 pub const PARSER_VERSION: &str = concat!(
-    "1.3.0",
+    "1.4.0",
     "+nation-names+listing+listing-flags+injury-windows+club-finance+stadiums",
     "+club-facilities+youth-level-edt+competition-names+club-leagues+season-stats+unique-ids",
     "+staff+second-nations+managed-club+build-2494687+build-2503222+squad-slots",
     "+squad-fixtures+club-history-gender+identity-gender+facility-share-tail+staff-job-titles",
     "+build-2505117-finance-tail+player-reputation+club-sponsorships",
-    "+sponsor-record-scan+sponsor-terms+stadium-names+build-2511875+confirmed-future-transfers"
+    "+sponsor-record-scan+sponsor-terms+stadium-names+build-2511875+confirmed-future-transfers",
+    "+build-2531741-stadium-rows"
 );
 pub const MISSING_U32: u32 = 0xFFFF_FFFF;
