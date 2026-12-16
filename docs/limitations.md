@@ -22,7 +22,7 @@
 ## Known limitations
 
 - Builds `27.0.0+2486695`, `27.0.0+2493426`, `27.0.1+2494687`,
-  `27.0.1+2503222`, `27.1.0+2505117`, `27.1.1+2511875` and `27.2.0+2531741` have
+  `27.0.1+2503222`, `27.1.0+2505117`, `27.1.1+2511875`, `27.2.0+2531741` and `27.2.1+2536568` have
   been fully verified; other FM27 builds are read in degraded mode with a
   warning, and missing fields are never guessed. Editing is limited to the
   verified builds.
@@ -77,11 +77,11 @@
   not only those with a finance series: 167 clubs on the `27.0.0` reference save
   and 318 on `27.0.1`/`27.1.0`. The later 2030-04-05 saves of the same career
   store 378 lists on both `27.1.0` and `27.1.1`, and the 2031-01-24 saves store
-  431 lists on both `27.1.1` and `27.2.0`. Clubs outside those lists store
+  431 lists on both `27.1.1`, `27.2.0` and `27.2.1`. Clubs outside those lists store
   none; the save does not cover all 26,000 clubs.
 - The save stores no sponsor name, only a raw type code and contract terms.
   Type labels are confirmed against the game's sponsorship screen on FM27
-  `27.0.0` and `27.0.1`; `27.1.0`, `27.1.1` and `27.2.0` show raw codes, and
+  `27.0.0` and `27.0.1`; `27.1.0`, `27.1.1`, `27.2.0` and `27.2.1` show raw codes, and
   codes 2, 6, 17 and 18 stay numeric on every build.
 - A sponsor list whose prefix is structurally owned but whose rows fail the
   checks is skipped as a whole and reported in the parse warning. Expired

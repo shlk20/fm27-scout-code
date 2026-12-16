@@ -44,7 +44,7 @@ pub use staff::{
 
 pub const GAME: &str = "FM27";
 /// Latest FM27 build whose save layout has been verified.
-pub const BUILD: &str = "27.2.0+2531741";
+pub const BUILD: &str = "27.2.1+2536568";
 /// Builds that share the verified FM27 save layout. Editing is limited to these
 /// exact builds so a layout change fails closed instead of guessing offsets.
 pub const EDITABLE_BUILDS: &[&str] = &[
@@ -54,6 +54,7 @@ pub const EDITABLE_BUILDS: &[&str] = &[
     "27.0.1+2503222",
     "27.1.0+2505117",
     "27.1.1+2511875",
+    "27.2.0+2531741",
     BUILD,
 ];
 pub const GAME_DB_SCHEMA: u32 = 4000;

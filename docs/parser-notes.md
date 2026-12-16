@@ -171,7 +171,7 @@ full-finance row on the tested save (319 of 30,975 rows) uses the longer block;
 rows without a finance chain are unchanged. The reader accepts both sizes and
 keeps the one whose following `after_finance` walk lands on the row's own footer
 ordinal, so an unknown tail shape fails the table walk instead of shifting later
-rows. Build `27.1.1+2511875` keeps the 72-byte block, and build `27.2.0+2531741`
+rows. Build `27.1.1+2511875` keeps the 72-byte block, and build `27.2.0+2531741` and `27.2.1+2536568`
 keeps it as well.
 
 Each row has a kind byte (0 ordinary, 12 extended), two length-prefixed names,
@@ -197,7 +197,7 @@ validator allows `end - start >= -1 day`, matching the current fmsave FM27
 layout.
 
 The fixed suffix is 68 bytes through build `27.0.1+2503222` and 73 bytes on
-`27.1.0`/`27.1.1`/`27.2.0`. The five new bytes are the same status byte and game date that
+`27.1.0`/`27.1.1`/`27.2.0`/`27.2.1`. The five new bytes are the same status byte and game date that
 grow the full-finance closing block, inserted at suffix offset 22; the later
 fixed bytes, dates and primary count shift by five. The parser tries both shapes
 and accepts exactly one; two valid shapes fail closed.
@@ -218,6 +218,7 @@ Measured coverage after scanning every club record:
 | `27.1.0+2505117` | 318 | 1,625 | 1 |
 | `27.1.1+2511875` (2030-04-05) | 378 | 1,832 | 1 |
 | `27.2.0+2531741` (2031-01-24) | 431 | 1,982 | 1 |
+| `27.2.1+2536568` (2031-01-24) | 431 | 1,982 | 1 |
 
 The rejected lists on 27.0.1 and 27.1.0 belong to Ipswich Town: one row stores
 values near `u32::MAX` (a total above the 2,000,000,000 bound, with an annual
@@ -227,7 +228,7 @@ fmsave 0.7.0 oracle returns is present in the Rust output by type, dates, total
 and annual value; the oracle itself covers 121 clubs, while Rust now reads 167.
 The newer fmsave layout returns the 17 extra Málaga boundary rows the 0.7.0
 checkout rejects. The `27.1.0` and `27.1.1` saves of the 2030-04-05 career
-produce identical sponsor lists and rows, and the `27.1.1` and `27.2.0` saves of
+produce identical sponsor lists and rows, and the `27.1.1`, `27.2.0` and `27.2.1` saves of
 the 2031-01-24 career do the same.
 
 The rows hold contract terms, not a sponsor name. Expired contracts retain
@@ -238,7 +239,7 @@ Kit, 3 and 23 Stadium, 4 General, 5 Individual TV Deal, 7 Club Membership, 8 Awa
 Kit, 9 Additional Kit Sponsor, 11 Back of Shirt, 12 Shorts, 13 Training Kit, 14
 Youth Team, 15 Training Ground, 16 Continental Competition, 19 Shirt Sleeve and
 22 Kit Manufacturer on 27.0.0/27.0.1. Codes 2, 6, 17 and 18 remain unnamed, and
-27.1.0/27.1.1/27.2.0 keep raw codes until their screen is checked.
+27.1.0/27.1.1/27.2.0/27.2.1 keep raw codes until their screen is checked.
 
 ## Nations and club gender
 

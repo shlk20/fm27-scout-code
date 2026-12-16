@@ -1,8 +1,8 @@
 # Player release editor
 
 Status: **experimental, CLI and desktop, mechanically verified by re-parsing on
-`27.0.0+2486695`, `27.0.0+2493426`, `27.1.0+2505117`, `27.1.1+2511875` and
-`27.2.0+2531741`.** In-game loading
+`27.0.0+2486695`, `27.0.0+2493426`, `27.1.0+2505117`, `27.1.1+2511875`,
+`27.2.0+2531741` and `27.2.1+2536568`.** In-game loading
 of a released save has not been tested yet. The write set follows FMLibreEditor's
 live-memory release, which was checked in game on the macOS Steam build (`release
 --restore`: the club lost one player and its captain, and both came back).
